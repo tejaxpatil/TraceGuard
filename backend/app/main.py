@@ -1,5 +1,6 @@
 import os
 from fastapi.middleware.cors import CORSMiddleware
+from backend.app.demo_read_only import DemoReadOnlyMiddleware
 from fastapi import FastAPI, Query, HTTPException, BackgroundTasks
 from pydantic import BaseModel, Field
 from typing import Literal

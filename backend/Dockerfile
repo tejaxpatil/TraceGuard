@@ -17,7 +17,13 @@ COPY backend /app/backend
 COPY simulator /app/simulator
 COPY ml_engine /app/ml_engine
 COPY models /app/models
+# Task 60 event-level shadow models
+COPY reports/task60/candidates/task60_event_classifier_candidate.joblib /app/reports/task60/candidates/
+COPY reports/task60/candidates/task60_anomaly_detector_candidate.joblib /app/reports/task60/candidates/
+
+# Task 69 cross-service snapshot candidate
+COPY reports/task69/candidates/task69_resilient_cross_service_classifier_candidate.joblib /app/reports/task69/candidates/
 
 EXPOSE 8000
 
-CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
