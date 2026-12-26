@@ -12,7 +12,8 @@ import {
   Tooltip, XAxis, YAxis, LineChart, Line, Legend,
 } from 'recharts'
 
-const API = ''
+const API = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
+const PROMETHEUS_ENABLED = import.meta.env.VITE_ENABLE_PROMETHEUS !== 'false'
 
 type IntelligenceResult = {
   timestamp?: string
@@ -520,6 +521,7 @@ function App() {
 
   const [expandedAssessment, setExpandedAssessment] = useState<string | null>(null)
   const [serviceMetrics, setServiceMetrics] = useState<ServiceMetric[]>([])
+  const [serviceMetricsError, setServiceMetricsError] = useState('')
   const [trafficRange, setTrafficRange] = useState('15m')
   const [trafficData, setTrafficData] = useState<TrafficPoint[]>([])
   const [trafficError, setTrafficError] = useState('')
@@ -602,90 +604,190 @@ function App() {
   const [snapshotMonitorEpisodeActionId, setSnapshotMonitorEpisodeActionId] = useState<number | null>(null)
 
 
-  const loadDashboard = useCallback(async () => {
-    try {
+  // const loadDashboard = useCallback(async () => {
+  //   try {
       
-    const [
-      health,
-      stats,
-      results,
-      telemetry,
-      availability,
-      requests,
-      serverErrors,
-    ] = await Promise.all([
+  //   const [
+  //     health,
+  //     stats,
+  //     results,
+  //     telemetry,
+  //     availability,
+  //     requests,
+  //     serverErrors,
+  //   ] = await Promise.all([
+  //     getJSON('/health'),
+  //     getJSON('/api/v1/intelligence/stats'),
+  //     getJSON('/api/v1/intelligence/results?limit=100'),
+  //     getJSON('/api/v1/telemetry?limit=100'),
+
+  //     queryPrometheus('up'),
+
+  //     queryPrometheus(
+  //       'sum by (service) (traceguard_http_requests_total)'
+  //     ),
+
+  //     queryPrometheus(
+  //       'sum by (service) (traceguard_http_requests_total{status_code=~"5.."})'
+  //     ),
+  //   ])
+
+  //   const serviceNames = [
+  //     'auth-service',
+  //     'payment-service',
+  //     'database-service',
+  //     'order-service',
+  //   ]
+
+  //   const jobNames: Record<string, string> = {
+  //     'traceguard-auth': 'auth-service',
+  //     'traceguard-payment': 'payment-service',
+  //     'traceguard-database': 'database-service',
+  //     'traceguard-order': 'order-service',
+  //   }
+
+  //   const metrics = serviceNames.map((name) => {
+  //     const availabilityMetric = availability.find(
+  //       (item) => jobNames[item.metric.job] === name
+  //     )
+
+  //     const requestMetric = requests.find(
+  //       (item) => item.metric.service === name
+  //     )
+
+  //     const errorMetric = serverErrors.find(
+  //       (item) => item.metric.service === name
+  //     )
+
+  //     return {
+  //       name,
+  //       up: availabilityMetric?.value[1] === '1',
+  //       requests: Number(requestMetric?.value[1] ?? 0),
+  //       errors: Number(errorMetric?.value[1] ?? 0),
+  //     }
+  //   })
+
+  //   setServiceMetrics(metrics)
+
+
+  //     setData({
+  //       health,
+  //       stats,
+  //       results: results.results ?? [],
+  //       telemetry,
+  //       error: '',
+  //       loading: false,
+  //     })
+
+  //     setLastUpdated(new Date())
+  //   } catch (error) {
+  //     setData((previous) => ({
+  //       ...previous,
+  //       loading: false,
+  //       error: error instanceof Error ? error.message : 'Unable to reach the backend',
+  //     }))
+  //   }
+  // }, [])
+
+
+const loadDashboard = useCallback(async () => {
+  try {
+    // Core FastAPI requests must succeed independently of Prometheus.
+    const [health, stats, results, telemetry] = await Promise.all([
       getJSON('/health'),
       getJSON('/api/v1/intelligence/stats'),
       getJSON('/api/v1/intelligence/results?limit=100'),
       getJSON('/api/v1/telemetry?limit=100'),
-
-      queryPrometheus('up'),
-
-      queryPrometheus(
-        'sum by (service) (traceguard_http_requests_total)'
-      ),
-
-      queryPrometheus(
-        'sum by (service) (traceguard_http_requests_total{status_code=~"5.."})'
-      ),
     ])
 
-    const serviceNames = [
-      'auth-service',
-      'payment-service',
-      'database-service',
-      'order-service',
-    ]
-
-    const jobNames: Record<string, string> = {
-      'traceguard-auth': 'auth-service',
-      'traceguard-payment': 'payment-service',
-      'traceguard-database': 'database-service',
-      'traceguard-order': 'order-service',
-    }
-
-    const metrics = serviceNames.map((name) => {
-      const availabilityMetric = availability.find(
-        (item) => jobNames[item.metric.job] === name
-      )
-
-      const requestMetric = requests.find(
-        (item) => item.metric.service === name
-      )
-
-      const errorMetric = serverErrors.find(
-        (item) => item.metric.service === name
-      )
-
-      return {
-        name,
-        up: availabilityMetric?.value[1] === '1',
-        requests: Number(requestMetric?.value[1] ?? 0),
-        errors: Number(errorMetric?.value[1] ?? 0),
-      }
+    setData({
+      health,
+      stats,
+      results: results.results ?? [],
+      telemetry,
+      error: '',
+      loading: false,
     })
 
-    setServiceMetrics(metrics)
+    setLastUpdated(new Date())
 
+    // Prometheus is optional in the recruiter-facing deployment.
+    if (!PROMETHEUS_ENABLED) {
+      setServiceMetrics([])
+      setServiceMetricsError('Prometheus monitoring is disabled in the hosted demo.')
+      return
+    }
 
-      setData({
-        health,
-        stats,
-        results: results.results ?? [],
-        telemetry,
-        error: '',
-        loading: false,
+    try {
+      const [availability, requests, serverErrors] = await Promise.all([
+        queryPrometheus('up'),
+        queryPrometheus(
+          'sum by (service) (traceguard_http_requests_total)'
+        ),
+        queryPrometheus(
+          'sum by (service) (traceguard_http_requests_total{status_code=~"5.."})'
+        ),
+      ])
+
+      const serviceNames = [
+        'auth-service',
+        'payment-service',
+        'database-service',
+        'order-service',
+      ]
+
+      const jobNames: Record<string, string> = {
+        'traceguard-auth': 'auth-service',
+        'traceguard-payment': 'payment-service',
+        'traceguard-database': 'database-service',
+        'traceguard-order': 'order-service',
+      }
+
+      const metrics = serviceNames.map((name) => {
+        const availabilityMetric = availability.find(
+          (item) => jobNames[item.metric.job] === name
+        )
+
+        const requestMetric = requests.find(
+          (item) => item.metric.service === name
+        )
+
+        const errorMetric = serverErrors.find(
+          (item) => item.metric.service === name
+        )
+
+        return {
+          name,
+          up: availabilityMetric?.value[1] === '1',
+          requests: Number(requestMetric?.value[1] ?? 0),
+          errors: Number(errorMetric?.value[1] ?? 0),
+        }
       })
 
-      setLastUpdated(new Date())
+      setServiceMetrics(metrics)
+      setServiceMetricsError('')
     } catch (error) {
-      setData((previous) => ({
-        ...previous,
-        loading: false,
-        error: error instanceof Error ? error.message : 'Unable to reach the backend',
-      }))
+      setServiceMetrics([])
+      setServiceMetricsError(
+        error instanceof Error
+          ? error.message
+          : 'Unable to load Prometheus metrics'
+      )
     }
-  }, [])
+  } catch (error) {
+    setData((previous) => ({
+      ...previous,
+      loading: false,
+      error: error instanceof Error
+        ? error.message
+        : 'Unable to reach the backend',
+    }))
+  }
+}, [])
+
+
+
+
 
   useEffect(() => {
     void loadDashboard()
@@ -1065,6 +1167,15 @@ useEffect(() => {
   let active = true
 
   async function loadTraffic() {
+    if (!PROMETHEUS_ENABLED) {
+      if (active) {
+        setTrafficData([])
+        setLatencyData([])
+        setTrafficError('Prometheus traffic charts are disabled in the hosted demo.')
+      }
+      return
+    }
+
     try {
       const rangeSeconds: Record<string, number> = {
         '15m': 900,
@@ -2670,8 +2781,12 @@ useEffect(() => {
                 Live Prometheus monitoring
               </p>
 
-              <div className="mt-5 space-y-4">
-                {serviceMetrics.map((service) => (
+                <div className="mt-5 space-y-4">
+                  {serviceMetricsError ? (
+                    <div className="rounded-xl border border-amber-400/20 bg-amber-400/[0.06] p-3 text-xs text-amber-300">
+                      {serviceMetricsError}
+                    </div>
+                  ) : serviceMetrics.map((service) => (
                   <div
                     key={service.name}
                     className="border-b border-white/[0.05] pb-4 last:border-0"

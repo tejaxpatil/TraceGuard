@@ -1,4 +1,5 @@
-
+import os
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, Query, HTTPException, BackgroundTasks
 from pydantic import BaseModel, Field
 from typing import Literal
@@ -25,6 +26,22 @@ app = FastAPI(
 )
 validate_security_configuration()
 app.add_middleware(SnapshotShadowSecurityMiddleware)
+cors_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv(
+        "TRACEGUARD_CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=cors_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "x-traceguard-shadow-key"],
+)
 
 app.include_router(intelligence_router)
 app.include_router(snapshot_shadow_router)
