@@ -1,0 +1,6 @@
+scenario,records,detected_as_anomaly,detection_recall
+auth_cpu_spike,232,136,0.5862068965517241
+database_failure,224,193,0.8616071428571429
+database_saturation,220,120,0.5454545454545454
+network_degradation,232,232,1.0
+payment_latency,216,125,0.5787037037037037

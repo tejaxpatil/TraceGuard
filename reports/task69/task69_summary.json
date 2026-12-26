@@ -1,0 +1,201 @@
+{
+  "task": 69,
+  "title": "Missing-aware cross-service context candidate evaluation",
+  "mode": "offline_read_only_except_new_experimental_candidate_and_reports",
+  "runtime": {
+    "scikit_learn": "1.9.1"
+  },
+  "dataset": {
+    "generator_seed": 20261269,
+    "split_seed": 69025,
+    "holdout_records": 2880,
+    "holdout_runs": 36,
+    "run_level_split_disjoint": true
+  },
+  "training_augmentation": {
+    "original_training_records": 11520,
+    "augmented_snapshot_variants": 1008,
+    "dropped_peer_rows": 1008,
+    "timestamp_skewed_augmented_snapshots": 602,
+    "augmented_training_records": 14544
+  },
+  "full_snapshot_comparison": {
+    "task67_strict_candidate": {
+      "records_scored": 2880,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 120,
+        "database_failure": 360,
+        "database_saturation": 360,
+        "network_degradation": 480,
+        "normal": 1440,
+        "payment_latency": 120
+      }
+    },
+    "task69_resilient_candidate": {
+      "records_scored": 2880,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 120,
+        "database_failure": 360,
+        "database_saturation": 360,
+        "network_degradation": 480,
+        "normal": 1440,
+        "payment_latency": 120
+      },
+      "condition": "complete_aligned",
+      "snapshots_scored": 720,
+      "observed_services_per_snapshot": 4.0,
+      "minimum_services_required": 3,
+      "max_timestamp_skew_seconds": 1.25
+    }
+  },
+  "robustness_conditions": [
+    {
+      "records_scored": 2160,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 90,
+        "database_failure": 269,
+        "database_saturation": 278,
+        "network_degradation": 360,
+        "normal": 1075,
+        "payment_latency": 88
+      },
+      "condition": "one_peer_missing",
+      "snapshots_scored": 720,
+      "observed_services_per_snapshot": 3.0,
+      "minimum_services_required": 3,
+      "max_timestamp_skew_seconds": 1.25
+    },
+    {
+      "records_scored": 2880,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 120,
+        "database_failure": 360,
+        "database_saturation": 360,
+        "network_degradation": 480,
+        "normal": 1440,
+        "payment_latency": 120
+      },
+      "condition": "one_peer_timestamp_skew_1s",
+      "snapshots_scored": 720,
+      "observed_services_per_snapshot": 4.0,
+      "minimum_services_required": 3,
+      "max_timestamp_skew_seconds": 1.25
+    },
+    {
+      "records_scored": 2160,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 90,
+        "database_failure": 269,
+        "database_saturation": 278,
+        "network_degradation": 360,
+        "normal": 1075,
+        "payment_latency": 88
+      },
+      "condition": "one_peer_missing_plus_1s_skew",
+      "snapshots_scored": 720,
+      "observed_services_per_snapshot": 3.0,
+      "minimum_services_required": 3,
+      "max_timestamp_skew_seconds": 1.25
+    }
+  ],
+  "rejection_policy_tests": [
+    {
+      "condition": "two_peers_missing",
+      "snapshots_total": 720,
+      "snapshots_rejected": 720,
+      "snapshots_accepted": 0,
+      "rejection_reasons": {
+        "insufficient_services": 720
+      },
+      "policy": "require >= 3 services and timestamp span <= 1.25s"
+    },
+    {
+      "condition": "timestamp_skew_3s",
+      "snapshots_total": 720,
+      "snapshots_rejected": 720,
+      "snapshots_accepted": 0,
+      "rejection_reasons": {
+        "timestamp_skew_exceeded": 720
+      },
+      "policy": "require >= 3 services and timestamp span <= 1.25s"
+    }
+  ],
+  "candidate_artifact": "C:\\Users\\Patil\\Desktop\\CODES\\TraceGuard-phase1-starter\\TraceGuard\\reports\\task69\\candidates\\task69_resilient_cross_service_classifier_candidate.joblib",
+  "limitations": [
+    "All labels are simulator-generated and all runs use the same simulator family.",
+    "For a missing service, no prediction is emitted for the absent service because no telemetry event exists.",
+    "A snapshot is rejected when fewer than three distinct services are observed or timestamp span exceeds 1.25 seconds.",
+    "Timestamp tolerance uses run_id and step_index snapshot identity; it is not a general event-time stream join.",
+    "The candidate is experimental and is not wired into production or shadow inference."
+  ],
+  "safety": {
+    "production_models_modified": false,
+    "task60_candidate_modified": false,
+    "task67_candidate_modified": false,
+    "api_called": false,
+    "sqlite_accessed": false,
+    "production_inference_changed": false,
+    "promotion_performed": false
+  },
+  "output_dir": "C:\\Users\\Patil\\Desktop\\CODES\\TraceGuard-phase1-starter\\TraceGuard\\reports\\task69"
+}

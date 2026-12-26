@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-12-23T16:22:54.605989+00:00",
+  "api_base_url": "http://localhost:8000",
+  "telemetry_requested_limit": 1000,
+  "telemetry_returned": 224,
+  "records_evaluated": 224,
+  "records_skipped": 0,
+  "candidate_artifacts": {
+    "classifier": "reports\\task58\\candidates\\event_scenario_classifier_candidate.joblib",
+    "anomaly_detector": "reports\\task58\\candidates\\event_anomaly_detector_candidate.joblib",
+    "checks": [
+      {
+        "artifact": "event_scenario_classifier_candidate",
+        "pipeline_steps": [
+          "feature_engineering",
+          "preprocessing",
+          "classifier"
+        ],
+        "validation": "passed"
+      },
+      {
+        "artifact": "event_anomaly_detector_candidate",
+        "pipeline_steps": [
+          "scaler",
+          "isolation_forest"
+        ],
+        "validation": "passed"
+      }
+    ]
+  },
+  "classifier_shadow": {
+    "candidate_prediction_distribution": {
+      "normal": 216,
+      "network_degradation": 1,
+      "database_saturation": 7
+    },
+    "production_prediction_distribution": {
+      "normal": 72,
+      "auth_cpu_spike": 65,
+      "database_saturation": 42,
+      "payment_latency": 30,
+      "database_failure": 15
+    },
+    "disagreements": 145,
+    "disagreement_rate": 0.6473214285714286,
+    "interpretation": "Agreement is descriptive only: the legacy classifier was trained on scenario-context labels, while the candidate predicts per-service event labels. Disagreement is not itself an error rate."
+  },
+  "anomaly_shadow": {
+    "production_vs_candidate_disagreements": 79,
+    "disagreement_rate": 0.35267857142857145,
+    "reference_status_counts": {
+      "normal": 216,
+      "anomaly": 8
+    },
+    "candidate_metrics_against_status_reference": {
+      "records_with_reference_status": 224,
+      "accuracy": 0.8794642857142857,
+      "precision": 0.22857142857142856,
+      "recall": 1.0,
+      "f1": 0.37209302325581395,
+      "balanced_accuracy": 0.9375,
+      "specificity": 0.875,
+      "false_positive_rate": 0.125,
+      "tn": 189,
+      "fp": 27,
+      "fn": 0,
+      "tp": 8,
+      "roc_auc": 1.0
+    },
+    "production_metrics_against_status_reference": {
+      "records_with_reference_status": 224,
+      "accuracy": 0.5267857142857143,
+      "precision": 0.07017543859649122,
+      "recall": 1.0,
+      "f1": 0.13114754098360656,
+      "balanced_accuracy": 0.7546296296296297,
+      "specificity": 0.5092592592592593,
+      "false_positive_rate": 0.49074074074074076,
+      "tn": 110,
+      "fp": 106,
+      "fn": 0,
+      "tp": 8,
+      "roc_auc": null
+    },
+    "reference_note": "Status is used only as an evaluation reference, never as a model input. Treat these metrics as simulator/reference-label metrics, not production ground truth."
+  },
+  "safety": {
+    "deployed_model_artifacts_modified": false,
+    "production_inference_modified": false,
+    "alert_decisions_modified": false,
+    "database_written_by_this_script": false
+  },
+  "limitations": [
+    "This is a one-time shadow comparison over recent stored telemetry, not continuous shadow serving.",
+    "The candidate classifier predicts per-service event labels; the deployed classifier predicts legacy scenario-context labels.",
+    "Telemetry status is a simulator/reference label and may not represent independently adjudicated production ground truth.",
+    "The candidate models remain non-deployed until a separate promotion decision and integration test."
+  ],
+  "predictions_csv": "reports\\task59\\shadow_predictions.csv"
+}

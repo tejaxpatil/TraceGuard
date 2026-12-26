@@ -1,0 +1,818 @@
+{
+  "task": 70,
+  "title": "Independent-seed validation of frozen cross-service candidates",
+  "mode": "offline_read_only_except_reports",
+  "runtime": {
+    "scikit_learn": "1.9.1"
+  },
+  "evaluation_design": {
+    "independent_seeds": [
+      20261701,
+      20261702,
+      20261703,
+      20261704,
+      20261705
+    ],
+    "excluded_candidate_training_seeds": [
+      20261267,
+      20261269
+    ],
+    "runs_per_scenario_per_seed": 30,
+    "steps_per_run": 20,
+    "complete_records_per_seed": 14400,
+    "run_ids_seed_tagged": true,
+    "no_training_or_validation_on_evaluation_seeds": true
+  },
+  "aggregate_metrics": [
+    {
+      "model": "task67_strict_candidate",
+      "condition": "complete_aligned",
+      "seed_count": 5,
+      "records_scored_total": 72000,
+      "accuracy_mean": 1.0,
+      "accuracy_std": 0.0,
+      "balanced_accuracy_mean": 1.0,
+      "macro_f1_mean": 1.0,
+      "weighted_f1_mean": 1.0
+    },
+    {
+      "model": "task69_resilient_candidate",
+      "condition": "complete_aligned",
+      "seed_count": 5,
+      "records_scored_total": 72000,
+      "accuracy_mean": 1.0,
+      "accuracy_std": 0.0,
+      "balanced_accuracy_mean": 1.0,
+      "macro_f1_mean": 1.0,
+      "weighted_f1_mean": 1.0
+    },
+    {
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_missing",
+      "seed_count": 5,
+      "records_scored_total": 54000,
+      "accuracy_mean": 0.999962962962963,
+      "accuracy_std": 7.407407407407086e-05,
+      "balanced_accuracy_mean": 0.9999507631708517,
+      "macro_f1_mean": 0.9999507994008056,
+      "weighted_f1_mean": 0.9999629629226181
+    },
+    {
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_missing_plus_skew_1s",
+      "seed_count": 5,
+      "records_scored_total": 54000,
+      "accuracy_mean": 0.999962962962963,
+      "accuracy_std": 7.407407407407086e-05,
+      "balanced_accuracy_mean": 0.9999507631708517,
+      "macro_f1_mean": 0.9999507994008056,
+      "weighted_f1_mean": 0.9999629629226181
+    },
+    {
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_skew_1s",
+      "seed_count": 5,
+      "records_scored_total": 72000,
+      "accuracy_mean": 1.0,
+      "accuracy_std": 0.0,
+      "balanced_accuracy_mean": 1.0,
+      "macro_f1_mean": 1.0,
+      "weighted_f1_mean": 1.0
+    }
+  ],
+  "per_seed_metrics": [
+    {
+      "seed": 20261701,
+      "model": "task67_strict_candidate",
+      "condition": "complete_aligned",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261701,
+      "model": "task69_resilient_candidate",
+      "condition": "complete_aligned",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261701,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_missing",
+      "records_scored": 10800,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 449,
+        "database_failure": 1344,
+        "database_saturation": 1350,
+        "network_degradation": 1800,
+        "normal": 5394,
+        "payment_latency": 463
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 3.0
+    },
+    {
+      "seed": 20261701,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_skew_1s",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261701,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_missing_plus_skew_1s",
+      "records_scored": 10800,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 449,
+        "database_failure": 1344,
+        "database_saturation": 1350,
+        "network_degradation": 1800,
+        "normal": 5394,
+        "payment_latency": 463
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 3.0
+    },
+    {
+      "seed": 20261702,
+      "model": "task67_strict_candidate",
+      "condition": "complete_aligned",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261702,
+      "model": "task69_resilient_candidate",
+      "condition": "complete_aligned",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261702,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_missing",
+      "records_scored": 10800,
+      "accuracy": 0.9998148148148148,
+      "balanced_accuracy": 0.9997538158542589,
+      "macro_f1": 0.9997539970040284,
+      "weighted_f1": 0.9998148146130902,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 0.9985228951255539,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 461,
+        "database_failure": 1354,
+        "database_saturation": 1356,
+        "network_degradation": 1800,
+        "normal": 5381,
+        "payment_latency": 448
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 3.0
+    },
+    {
+      "seed": 20261702,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_skew_1s",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261702,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_missing_plus_skew_1s",
+      "records_scored": 10800,
+      "accuracy": 0.9998148148148148,
+      "balanced_accuracy": 0.9997538158542589,
+      "macro_f1": 0.9997539970040284,
+      "weighted_f1": 0.9998148146130902,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 0.9985228951255539,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 461,
+        "database_failure": 1354,
+        "database_saturation": 1356,
+        "network_degradation": 1800,
+        "normal": 5381,
+        "payment_latency": 448
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 3.0
+    },
+    {
+      "seed": 20261703,
+      "model": "task67_strict_candidate",
+      "condition": "complete_aligned",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261703,
+      "model": "task69_resilient_candidate",
+      "condition": "complete_aligned",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261703,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_missing",
+      "records_scored": 10800,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 470,
+        "database_failure": 1360,
+        "database_saturation": 1340,
+        "network_degradation": 1800,
+        "normal": 5364,
+        "payment_latency": 466
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 3.0
+    },
+    {
+      "seed": 20261703,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_skew_1s",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261703,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_missing_plus_skew_1s",
+      "records_scored": 10800,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 470,
+        "database_failure": 1360,
+        "database_saturation": 1340,
+        "network_degradation": 1800,
+        "normal": 5364,
+        "payment_latency": 466
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 3.0
+    },
+    {
+      "seed": 20261704,
+      "model": "task67_strict_candidate",
+      "condition": "complete_aligned",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261704,
+      "model": "task69_resilient_candidate",
+      "condition": "complete_aligned",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261704,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_missing",
+      "records_scored": 10800,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 460,
+        "database_failure": 1344,
+        "database_saturation": 1366,
+        "network_degradation": 1800,
+        "normal": 5381,
+        "payment_latency": 449
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 3.0
+    },
+    {
+      "seed": 20261704,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_skew_1s",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261704,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_missing_plus_skew_1s",
+      "records_scored": 10800,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 460,
+        "database_failure": 1344,
+        "database_saturation": 1366,
+        "network_degradation": 1800,
+        "normal": 5381,
+        "payment_latency": 449
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 3.0
+    },
+    {
+      "seed": 20261705,
+      "model": "task67_strict_candidate",
+      "condition": "complete_aligned",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261705,
+      "model": "task69_resilient_candidate",
+      "condition": "complete_aligned",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261705,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_missing",
+      "records_scored": 10800,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 437,
+        "database_failure": 1336,
+        "database_saturation": 1348,
+        "network_degradation": 1800,
+        "normal": 5431,
+        "payment_latency": 448
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 3.0
+    },
+    {
+      "seed": 20261705,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_skew_1s",
+      "records_scored": 14400,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 600,
+        "database_failure": 1800,
+        "database_saturation": 1800,
+        "network_degradation": 2400,
+        "normal": 7200,
+        "payment_latency": 600
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 4.0
+    },
+    {
+      "seed": 20261705,
+      "model": "task69_resilient_candidate",
+      "condition": "one_peer_missing_plus_skew_1s",
+      "records_scored": 10800,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class_recall": {
+        "auth_cpu_spike": 1.0,
+        "database_failure": 1.0,
+        "database_saturation": 1.0,
+        "network_degradation": 1.0,
+        "normal": 1.0,
+        "payment_latency": 1.0
+      },
+      "per_class_support": {
+        "auth_cpu_spike": 437,
+        "database_failure": 1336,
+        "database_saturation": 1348,
+        "network_degradation": 1800,
+        "normal": 5431,
+        "payment_latency": 448
+      },
+      "snapshots": 3600,
+      "observed_services_per_snapshot": 3.0
+    }
+  ],
+  "candidate_artifacts": {
+    "task67": {
+      "path": "C:\\Users\\Patil\\Desktop\\CODES\\TraceGuard-phase1-starter\\TraceGuard\\reports\\task67\\candidates\\task67_cross_service_classifier_candidate.joblib",
+      "sha256_before": "3eebb2a2bd9e225dfce4b9d96b0be557e56a6e42a7c09e4b8b761e88b4c1ef1c",
+      "sha256_after": "3eebb2a2bd9e225dfce4b9d96b0be557e56a6e42a7c09e4b8b761e88b4c1ef1c"
+    },
+    "task69": {
+      "path": "C:\\Users\\Patil\\Desktop\\CODES\\TraceGuard-phase1-starter\\TraceGuard\\reports\\task69\\candidates\\task69_resilient_cross_service_classifier_candidate.joblib",
+      "sha256_before": "8f0348f7816b1a8610288c4af89b58b840650cee9086d8f0c8bebe8a1934dcc6",
+      "sha256_after": "8f0348f7816b1a8610288c4af89b58b840650cee9086d8f0c8bebe8a1934dcc6"
+    }
+  },
+  "review_status": "HUMAN_REVIEW_REQUIRED_NO_AUTOMATIC_PROMOTION",
+  "limitations": [
+    "All evaluation labels are simulator-generated and use the existing simulator family.",
+    "The five evaluation seeds are distinct from Task 67 and Task 69 candidate training seeds.",
+    "No independent field telemetry or adjudicated production incidents are included.",
+    "Task 67 is evaluated only on complete aligned snapshots because its feature contract is strict.",
+    "Task 69 missing-peer metrics score only telemetry rows that actually exist; absent services receive no fabricated event or prediction.",
+    "Timestamp alignment remains based on run_id and step_index; this is not a general asynchronous stream-join system."
+  ],
+  "safety": {
+    "production_models_modified": false,
+    "task60_candidate_modified": false,
+    "task67_candidate_modified": false,
+    "task69_candidate_modified": false,
+    "api_called": false,
+    "sqlite_accessed": false,
+    "training_performed": false,
+    "promotion_performed": false,
+    "candidate_hashes_unchanged": true
+  },
+  "output_dir": "C:\\Users\\Patil\\Desktop\\CODES\\TraceGuard-phase1-starter\\TraceGuard\\reports\\task70"
+}

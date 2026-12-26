@@ -1,0 +1,54 @@
+{
+  "evaluation_baseline_contamination": 0.25,
+  "selected_candidate_contamination": 0.05,
+  "selection_metric": "balanced_accuracy_on_middle_chronological_validation_fold",
+  "baseline_holdout_metrics": {
+    "accuracy": 0.7007299270072993,
+    "precision": 0.9239766081871345,
+    "recall": 0.6960352422907489,
+    "f1": 0.7939698492462312,
+    "balanced_accuracy": 0.7097197488049489,
+    "normal_specificity": 0.723404255319149,
+    "false_positive_rate": 0.276595744680851,
+    "roc_auc": 0.7442122035804667,
+    "tn": 34,
+    "fp": 13,
+    "fn": 69,
+    "tp": 158,
+    "predicted_anomaly_count": 171
+  },
+  "candidate_holdout_metrics": {
+    "accuracy": 0.5766423357664233,
+    "precision": 0.9586776859504132,
+    "recall": 0.5110132158590308,
+    "f1": 0.6666666666666666,
+    "balanced_accuracy": 0.7023151185678133,
+    "normal_specificity": 0.8936170212765957,
+    "false_positive_rate": 0.1063829787234043,
+    "roc_auc": 0.7442122035804667,
+    "tn": 42,
+    "fp": 5,
+    "fn": 111,
+    "tp": 116,
+    "predicted_anomaly_count": 121
+  },
+  "holdout_delta": {
+    "balanced_accuracy": -0.007404630237135668,
+    "f1": -0.12730318257956452,
+    "normal_specificity": 0.17021276595744672,
+    "recall": -0.18502202643171806
+  },
+  "test_anomaly_prevalence": 0.8284671532846716,
+  "normal_train_records_for_validation_search": 139,
+  "normal_fit_records_for_final_models": 185,
+  "validation_records": 270,
+  "test_records": 274,
+  "candidate_promoted": false,
+  "promotion_note": "Candidate is saved separately. Review recall, specificity, balanced accuracy and per-scenario recall before any manual deployment decision.",
+  "limitations": [
+    "Ground-truth labels are synthetic scenario labels, not production incident labels.",
+    "Binary anomaly prevalence reflects the constructed scenario dataset; precision and accuracy depend on this prevalence.",
+    "The evaluation baseline is a fresh Isolation Forest fitted on the same first-80%-normal fold, not the deployed artifact, to avoid using normal holdout records during fitting.",
+    "The deployed anomaly_detector.joblib is not modified."
+  ]
+}

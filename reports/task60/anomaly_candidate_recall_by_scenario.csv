@@ -1,0 +1,6 @@
+scenario,affected_records,detected_records,recall
+auth_cpu_spike,120,120,1.0
+database_failure,360,357,0.9916666666666667
+database_saturation,360,359,0.9972222222222222
+network_degradation,480,472,0.9833333333333333
+payment_latency,120,120,1.0

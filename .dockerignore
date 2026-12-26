@@ -1,0 +1,32 @@
+# Python environments and caches
+.venv/
+**/.venv/
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend and local development dependencies
+frontend/
+node_modules/
+**/node_modules/
+dist/
+
+# Local-only project data is mounted into the API container at runtime
+# Do not bake the SQLite database or raw datasets into the image.
+data/
+
+# Not required by the API image
+services/
+docs/
+reports/
+tests/
+.git/
+.env
+*.log
+*.zip

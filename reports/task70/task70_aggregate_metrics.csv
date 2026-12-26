@@ -1,0 +1,6 @@
+model,condition,seed_count,records_scored_total,accuracy_mean,accuracy_std,balanced_accuracy_mean,macro_f1_mean,weighted_f1_mean
+task67_strict_candidate,complete_aligned,5,72000,1.0,0.0,1.0,1.0,1.0
+task69_resilient_candidate,complete_aligned,5,72000,1.0,0.0,1.0,1.0,1.0
+task69_resilient_candidate,one_peer_missing,5,54000,0.999962962962963,7.407407407407086e-05,0.9999507631708517,0.9999507994008056,0.9999629629226181
+task69_resilient_candidate,one_peer_missing_plus_skew_1s,5,54000,0.999962962962963,7.407407407407086e-05,0.9999507631708517,0.9999507994008056,0.9999629629226181
+task69_resilient_candidate,one_peer_skew_1s,5,72000,1.0,0.0,1.0,1.0,1.0

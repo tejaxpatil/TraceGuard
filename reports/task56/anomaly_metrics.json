@@ -1,0 +1,90 @@
+{
+  "evaluation_method": "chronological 80/20 split of healthy normal telemetry; train only on first 80% of normal records; test on held-out normal records plus all labelled synthetic fault records",
+  "training_normal_records": 185,
+  "held_out_normal_records": 47,
+  "synthetic_fault_test_records": 1124,
+  "test_records": 1171,
+  "test_anomaly_prevalence": 0.9598633646456021,
+  "evaluated_contamination": 0.25,
+  "selected_contamination_metrics": {
+    "contamination": 0.25,
+    "accuracy": 0.71733561058924,
+    "precision": 0.9841269841269841,
+    "recall": 0.7170818505338078,
+    "f1_score": 0.8296448790530108,
+    "specificity_normal_recall": 0.723404255319149,
+    "balanced_accuracy": 0.7202430529264784,
+    "false_positive_rate": 0.2765957446808511,
+    "roc_auc": 0.7639698644658136,
+    "average_precision": 0.9863651840633041,
+    "true_negative": 34,
+    "false_positive": 13,
+    "false_negative": 318,
+    "true_positive": 806,
+    "predicted_anomaly_count": 819
+  },
+  "best_contamination_by_f1_in_comparison": {
+    "contamination": 0.25,
+    "accuracy": 0.71733561058924,
+    "precision": 0.9841269841269841,
+    "recall": 0.7170818505338078,
+    "f1_score": 0.8296448790530108,
+    "specificity_normal_recall": 0.723404255319149,
+    "balanced_accuracy": 0.7202430529264784,
+    "false_positive_rate": 0.2765957446808511,
+    "roc_auc": 0.7639698644658136,
+    "average_precision": 0.9863651840633041,
+    "true_negative": 34.0,
+    "false_positive": 13.0,
+    "false_negative": 318.0,
+    "true_positive": 806.0,
+    "predicted_anomaly_count": 819.0
+  },
+  "classification_report": {
+    "normal": {
+      "precision": 0.09659090909090909,
+      "recall": 0.723404255319149,
+      "f1-score": 0.17042606516290726,
+      "support": 47.0
+    },
+    "synthetic_fault": {
+      "precision": 0.9841269841269841,
+      "recall": 0.7170818505338078,
+      "f1-score": 0.8296448790530108,
+      "support": 1124.0
+    },
+    "accuracy": 0.71733561058924,
+    "macro avg": {
+      "precision": 0.5403589466089466,
+      "recall": 0.7202430529264784,
+      "f1-score": 0.500035472107959,
+      "support": 1171.0
+    },
+    "weighted avg": {
+      "precision": 0.9485042723193876,
+      "recall": 0.71733561058924,
+      "f1-score": 0.803186053901145,
+      "support": 1171.0
+    }
+  },
+  "confusion_matrix_labels_order": [
+    "normal",
+    "synthetic_fault"
+  ],
+  "confusion_matrix": [
+    [
+      34,
+      13
+    ],
+    [
+      318,
+      806
+    ]
+  ],
+  "limitations": [
+    "Evaluation uses labelled synthetic fault telemetry, not production incidents.",
+    "The test set contains all synthetic faults and only the held-out normal fold; precision and accuracy depend on this test prevalence.",
+    "A separate Isolation Forest is fitted for evaluation. The deployed anomaly_detector.joblib is not changed.",
+    "The selected contamination is the current configured value (0.25); comparison results do not automatically change the deployed model."
+  ]
+}

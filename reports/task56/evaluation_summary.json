@@ -1,0 +1,41 @@
+{
+  "generated_at_utc": "2026-12-23T11:08:48.740075+00:00",
+  "dataset": "data\\processed\\traceguard_dataset.csv",
+  "dataset_records": 1356,
+  "scenario_distribution": {
+    "auth_cpu_spike": 232,
+    "database_failure": 224,
+    "database_saturation": 220,
+    "network_degradation": 232,
+    "normal": 232,
+    "payment_latency": 216
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "classifier": {
+    "accuracy": 0.5620437956204379,
+    "macro_f1": 0.5648943976430473,
+    "weighted_f1": 0.5663583178052186,
+    "majority_baseline_accuracy": 0.17153284671532848,
+    "majority_baseline_macro_f1": 0.04880581516095534,
+    "train_records": 1082,
+    "test_records": 274
+  },
+  "anomaly_detector": {
+    "evaluation_contamination": 0.25,
+    "precision": 0.9841269841269841,
+    "recall": 0.7170818505338078,
+    "f1_score": 0.8296448790530108,
+    "balanced_accuracy": 0.7202430529264784,
+    "specificity_normal_recall": 0.723404255319149,
+    "roc_auc": 0.7639698644658136,
+    "training_normal_records": 185,
+    "test_records": 1171,
+    "test_anomaly_prevalence": 0.9598633646456021
+  },
+  "report_directory": "reports\\task56"
+}

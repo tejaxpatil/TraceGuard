@@ -1,0 +1,569 @@
+{
+  "seed": 42,
+  "runs_per_scenario": 30,
+  "steps_per_run": 20,
+  "records": 14400,
+  "scenario_context_counts": {
+    "auth_cpu_spike": 2400,
+    "database_failure": 2400,
+    "database_saturation": 2400,
+    "network_degradation": 2400,
+    "normal": 2400,
+    "payment_latency": 2400
+  },
+  "event_scenario_counts": {
+    "auth_cpu_spike": 600,
+    "database_failure": 1800,
+    "database_saturation": 1800,
+    "network_degradation": 2400,
+    "normal": 7200,
+    "payment_latency": 600
+  },
+  "status_counts": {
+    "degraded": 7200,
+    "healthy": 7200
+  },
+  "anomaly_prevalence": 0.5,
+  "split_records": {
+    "train": 8640,
+    "validation": 2880,
+    "holdout": 2880
+  },
+  "split_method": "60/20/20 by complete independent run within each scenario context",
+  "classifier": {
+    "validation_results": {
+      "raw_features": {
+        "records": 2880,
+        "accuracy": 0.9333333333333333,
+        "macro_f1": 0.8900419132009397,
+        "weighted_f1": 0.9356906878887171,
+        "labels": [
+          "auth_cpu_spike",
+          "database_failure",
+          "database_saturation",
+          "network_degradation",
+          "normal",
+          "payment_latency"
+        ],
+        "confusion_matrix": [
+          [
+            120,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            303,
+            7,
+            0,
+            0,
+            50
+          ],
+          [
+            0,
+            1,
+            357,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            81,
+            349,
+            0,
+            50
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1440,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            119
+          ]
+        ],
+        "classification_report": {
+          "auth_cpu_spike": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "database_failure": {
+            "precision": 0.9934426229508196,
+            "recall": 0.8416666666666667,
+            "f1-score": 0.9112781954887218,
+            "support": 360.0
+          },
+          "database_saturation": {
+            "precision": 0.802247191011236,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.8869565217391304,
+            "support": 360.0
+          },
+          "network_degradation": {
+            "precision": 0.9943019943019943,
+            "recall": 0.7270833333333333,
+            "f1-score": 0.8399518652226233,
+            "support": 480.0
+          },
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1440.0
+          },
+          "payment_latency": {
+            "precision": 0.54337899543379,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.7020648967551623,
+            "support": 120.0
+          },
+          "accuracy": 0.9333333333333333,
+          "macro avg": {
+            "precision": 0.88889513394964,
+            "recall": 0.9253472222222223,
+            "f1-score": 0.8900419132009397,
+            "support": 2880.0
+          },
+          "weighted avg": {
+            "precision": 0.954485683938664,
+            "recall": 0.9333333333333333,
+            "f1-score": 0.9356906878887171,
+            "support": 2880.0
+          }
+        }
+      },
+      "engineered_features": {
+        "records": 2880,
+        "accuracy": 0.9350694444444444,
+        "macro_f1": 0.8925483280067678,
+        "weighted_f1": 0.9372624692962516,
+        "labels": [
+          "auth_cpu_spike",
+          "database_failure",
+          "database_saturation",
+          "network_degradation",
+          "normal",
+          "payment_latency"
+        ],
+        "confusion_matrix": [
+          [
+            120,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            304,
+            6,
+            0,
+            0,
+            50
+          ],
+          [
+            0,
+            2,
+            356,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            81,
+            356,
+            0,
+            43
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1440,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            0,
+            117
+          ]
+        ],
+        "classification_report": {
+          "auth_cpu_spike": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "database_failure": {
+            "precision": 0.9934640522875817,
+            "recall": 0.8444444444444444,
+            "f1-score": 0.9129129129129129,
+            "support": 360.0
+          },
+          "database_saturation": {
+            "precision": 0.8036117381489842,
+            "recall": 0.9888888888888889,
+            "f1-score": 0.8866749688667497,
+            "support": 360.0
+          },
+          "network_degradation": {
+            "precision": 0.9861495844875346,
+            "recall": 0.7416666666666667,
+            "f1-score": 0.8466111771700356,
+            "support": 480.0
+          },
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1440.0
+          },
+          "payment_latency": {
+            "precision": 0.5571428571428572,
+            "recall": 0.975,
+            "f1-score": 0.7090909090909091,
+            "support": 120.0
+          },
+          "accuracy": 0.9350694444444444,
+          "macro avg": {
+            "precision": 0.8900613720111595,
+            "recall": 0.9249999999999999,
+            "f1-score": 0.8925483280067678,
+            "support": 2880.0
+          },
+          "weighted avg": {
+            "precision": 0.9538736902667788,
+            "recall": 0.9350694444444444,
+            "f1-score": 0.9372624692962516,
+            "support": 2880.0
+          }
+        }
+      }
+    },
+    "selected_variant": "engineered_features",
+    "holdout_comparison": {
+      "raw_features": {
+        "records": 2880,
+        "accuracy": 0.9378472222222223,
+        "macro_f1": 0.8960850773805199,
+        "weighted_f1": 0.9400414172806048,
+        "labels": [
+          "auth_cpu_spike",
+          "database_failure",
+          "database_saturation",
+          "network_degradation",
+          "normal",
+          "payment_latency"
+        ],
+        "confusion_matrix": [
+          [
+            120,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            301,
+            4,
+            0,
+            0,
+            55
+          ],
+          [
+            0,
+            0,
+            358,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            80,
+            366,
+            0,
+            34
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1440,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            116
+          ]
+        ],
+        "classification_report": {
+          "auth_cpu_spike": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "database_failure": {
+            "precision": 1.0,
+            "recall": 0.8361111111111111,
+            "f1-score": 0.9107413010590015,
+            "support": 360.0
+          },
+          "database_saturation": {
+            "precision": 0.8099547511312217,
+            "recall": 0.9944444444444445,
+            "f1-score": 0.8927680798004988,
+            "support": 360.0
+          },
+          "network_degradation": {
+            "precision": 0.9838709677419355,
+            "recall": 0.7625,
+            "f1-score": 0.8591549295774648,
+            "support": 480.0
+          },
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1440.0
+          },
+          "payment_latency": {
+            "precision": 0.5658536585365853,
+            "recall": 0.9666666666666667,
+            "f1-score": 0.7138461538461538,
+            "support": 120.0
+          },
+          "accuracy": 0.9378472222222223,
+          "macro avg": {
+            "precision": 0.893279896234957,
+            "recall": 0.9266203703703705,
+            "f1-score": 0.8960850773805199,
+            "support": 2880.0
+          },
+          "weighted avg": {
+            "precision": 0.9554667409540829,
+            "recall": 0.9378472222222223,
+            "f1-score": 0.9400414172806048,
+            "support": 2880.0
+          }
+        }
+      },
+      "engineered_features": {
+        "records": 2880,
+        "accuracy": 0.9385416666666667,
+        "macro_f1": 0.8975447266372503,
+        "weighted_f1": 0.940530893548961,
+        "labels": [
+          "auth_cpu_spike",
+          "database_failure",
+          "database_saturation",
+          "network_degradation",
+          "normal",
+          "payment_latency"
+        ],
+        "confusion_matrix": [
+          [
+            120,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            303,
+            4,
+            0,
+            0,
+            53
+          ],
+          [
+            0,
+            2,
+            355,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            80,
+            370,
+            0,
+            30
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1440,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            4,
+            0,
+            115
+          ]
+        ],
+        "classification_report": {
+          "auth_cpu_spike": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "database_failure": {
+            "precision": 0.9901960784313726,
+            "recall": 0.8416666666666667,
+            "f1-score": 0.9099099099099099,
+            "support": 360.0
+          },
+          "database_saturation": {
+            "precision": 0.8086560364464692,
+            "recall": 0.9861111111111112,
+            "f1-score": 0.8886107634543179,
+            "support": 360.0
+          },
+          "network_degradation": {
+            "precision": 0.9814323607427056,
+            "recall": 0.7708333333333334,
+            "f1-score": 0.8634772462077013,
+            "support": 480.0
+          },
+          "normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1440.0
+          },
+          "payment_latency": {
+            "precision": 0.5808080808080808,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.7232704402515723,
+            "support": 120.0
+          },
+          "accuracy": 0.9385416666666667,
+          "macro avg": {
+            "precision": 0.893515426071438,
+            "recall": 0.9261574074074074,
+            "f1-score": 0.8975447266372503,
+            "support": 2880.0
+          },
+          "weighted avg": {
+            "precision": 0.9542955778505178,
+            "recall": 0.9385416666666667,
+            "f1-score": 0.940530893548961,
+            "support": 2880.0
+          }
+        }
+      }
+    }
+  },
+  "anomaly_detector": {
+    "threshold_grid": [
+      0.01,
+      0.025,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.2,
+      0.25
+    ],
+    "selected_validation_threshold": {
+      "target_false_positive_rate": 0.15,
+      "threshold": 0.04978680397650337,
+      "validation_false_positive_rate": 0.14930555555555555,
+      "validation_balanced_accuracy": 0.9229166666666666,
+      "validation_precision": 0.8695388349514563,
+      "validation_recall": 0.9951388888888889,
+      "validation_f1": 0.9281088082901554,
+      "validation_specificity": 0.8506944444444444
+    },
+    "candidate_holdout": {
+      "records": 2880,
+      "accuracy": 0.9204861111111111,
+      "precision": 0.8680851063829788,
+      "recall": 0.9916666666666667,
+      "f1": 0.9257698541329011,
+      "balanced_accuracy": 0.9204861111111111,
+      "specificity": 0.8493055555555555,
+      "false_positive_rate": 0.15069444444444446,
+      "roc_auc": 0.9667206790123457,
+      "tn": 1223,
+      "fp": 217,
+      "fn": 12,
+      "tp": 1428,
+      "predicted_anomaly_count": 1645,
+      "selected_threshold": 0.04978680397650337,
+      "selected_target_false_positive_rate": 0.15,
+      "validation_balanced_accuracy_at_selected_threshold": 0.9229166666666666
+    },
+    "contamination_0_25_baseline_holdout": {
+      "records": 2880,
+      "accuracy": 0.8586805555555556,
+      "precision": 0.7796426637791013,
+      "recall": 1.0,
+      "f1": 0.8761788865226651,
+      "balanced_accuracy": 0.8586805555555556,
+      "specificity": 0.7173611111111111,
+      "false_positive_rate": 0.2826388888888889,
+      "roc_auc": 0.9667206790123457,
+      "tn": 1033,
+      "fp": 407,
+      "fn": 0,
+      "tp": 1440,
+      "predicted_anomaly_count": 1847
+    }
+  },
+  "safety": {
+    "deployed_models_modified": false,
+    "production_inference_modified": false,
+    "api_called": false,
+    "sqlite_written": false
+  },
+  "limitations": [
+    "Synthetic simulator replay measures performance on the simulator's generated distributions, not production ground truth.",
+    "Thresholds are selected on validation-normal data and validation balanced accuracy; final holdout is not used for selection.",
+    "The calibrated candidate Isolation Forest uses the training-normal records and a validation-calibrated score threshold.",
+    "Independent run splitting prevents records from the same replay run crossing train, validation, and holdout."
+  ]
+}

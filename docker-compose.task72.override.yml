@@ -1,0 +1,7 @@
+services:
+  traceguard-api:
+    environment:
+      TRACEGUARD_CROSS_SERVICE_SHADOW_ENABLED: "true"
+      TRACEGUARD_TASK69_CLASSIFIER_PATH: /app/reports/task69/candidates/task69_resilient_cross_service_classifier_candidate.joblib
+    volumes:
+      - ./reports/task69/candidates:/app/reports/task69/candidates:ro

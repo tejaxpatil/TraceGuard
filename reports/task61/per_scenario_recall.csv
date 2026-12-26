@@ -1,0 +1,6 @@
+scenario,records,candidate_recall,deployed_recall
+auth_cpu_spike,120,0.9916666666666667,1.0
+database_failure,360,0.9972222222222222,1.0
+database_saturation,360,0.9944444444444445,1.0
+network_degradation,480,0.9895833333333334,1.0
+payment_latency,120,0.9833333333333333,1.0

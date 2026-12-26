@@ -1,0 +1,7 @@
+,predicted_auth_cpu_spike,predicted_database_failure,predicted_database_saturation,predicted_network_degradation,predicted_normal,predicted_payment_latency
+actual_auth_cpu_spike,120,0,0,0,0,0
+actual_database_failure,0,303,4,0,0,53
+actual_database_saturation,0,2,355,3,0,0
+actual_network_degradation,0,0,80,370,0,30
+actual_normal,0,0,0,0,1440,0
+actual_payment_latency,0,1,0,4,0,115

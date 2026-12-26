@@ -1,0 +1,5 @@
+records_scored,accuracy,balanced_accuracy,macro_f1,weighted_f1,condition,snapshots_scored,observed_services_per_snapshot,minimum_services_required,max_timestamp_skew_seconds
+2880,1.0,1.0,1.0,1.0,complete_aligned,720,4.0,3,1.25
+2160,1.0,1.0,1.0,1.0,one_peer_missing,720,3.0,3,1.25
+2880,1.0,1.0,1.0,1.0,one_peer_timestamp_skew_1s,720,4.0,3,1.25
+2160,1.0,1.0,1.0,1.0,one_peer_missing_plus_1s_skew,720,3.0,3,1.25

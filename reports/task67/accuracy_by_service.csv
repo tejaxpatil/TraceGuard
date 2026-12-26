@@ -1,0 +1,9 @@
+service_name,model,records,accuracy
+auth-service,task60,720,1.0
+auth-service,task67,720,1.0
+database-service,task60,720,1.0
+database-service,task67,720,1.0
+order-service,task60,720,0.9138888888888889
+order-service,task67,720,1.0
+payment-service,task60,720,0.8069444444444445
+payment-service,task67,720,1.0

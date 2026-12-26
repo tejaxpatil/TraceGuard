@@ -1,0 +1,574 @@
+{
+  "task": 66,
+  "title": "Task 60 Candidate Classifier Error Analysis",
+  "evaluation_mode": "offline_read_only",
+  "provenance": {
+    "dataset_path": "reports\\task60\\controlled_replay_dataset.csv",
+    "split_path": "reports\\task60\\split_manifest.json",
+    "dataset_sha256": "7731ade0f884122ca8b689834f58fc9a54356f2cdf4affa42cd2ef7ecc96c8fb",
+    "holdout_records": 2880,
+    "holdout_runs": 36,
+    "holdout_run_ids": [
+      "auth_cpu_spike-run-001",
+      "auth_cpu_spike-run-004",
+      "auth_cpu_spike-run-008",
+      "auth_cpu_spike-run-009",
+      "auth_cpu_spike-run-021",
+      "auth_cpu_spike-run-024",
+      "database_failure-run-001",
+      "database_failure-run-006",
+      "database_failure-run-009",
+      "database_failure-run-019",
+      "database_failure-run-025",
+      "database_failure-run-026",
+      "database_saturation-run-007",
+      "database_saturation-run-012",
+      "database_saturation-run-019",
+      "database_saturation-run-020",
+      "database_saturation-run-021",
+      "database_saturation-run-027",
+      "network_degradation-run-006",
+      "network_degradation-run-009",
+      "network_degradation-run-013",
+      "network_degradation-run-015",
+      "network_degradation-run-021",
+      "network_degradation-run-023",
+      "normal-run-009",
+      "normal-run-018",
+      "normal-run-019",
+      "normal-run-024",
+      "normal-run-029",
+      "normal-run-030",
+      "payment_latency-run-001",
+      "payment_latency-run-004",
+      "payment_latency-run-018",
+      "payment_latency-run-022",
+      "payment_latency-run-024",
+      "payment_latency-run-028"
+    ],
+    "event_scenario_distribution": {
+      "auth_cpu_spike": 120,
+      "database_failure": 360,
+      "database_saturation": 360,
+      "network_degradation": 480,
+      "normal": 1440,
+      "payment_latency": 120
+    },
+    "anomaly_distribution": {
+      "0": 1440,
+      "1": 1440
+    },
+    "simulator_scenarios": [
+      "auth_cpu_spike",
+      "database_failure",
+      "database_saturation",
+      "network_degradation",
+      "none",
+      "payment_latency"
+    ],
+    "environment": {
+      "python": "3.12.10",
+      "scikit_learn": "1.9.1",
+      "pandas": "3.1.1",
+      "numpy": "2.5.5"
+    }
+  },
+  "candidate_classifier": {
+    "records": 2880,
+    "correct": 2703,
+    "errors": 177,
+    "accuracy_percent": 93.85416666666667,
+    "high_confidence_errors_at_or_above_0_80": 15,
+    "per_class_metrics": [
+      {
+        "scenario": "auth_cpu_spike",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 120
+      },
+      {
+        "scenario": "database_failure",
+        "precision": 0.9901960784,
+        "recall": 0.8416666667,
+        "f1": 0.9099099099,
+        "support": 360
+      },
+      {
+        "scenario": "database_saturation",
+        "precision": 0.8086560364,
+        "recall": 0.9861111111,
+        "f1": 0.8886107635,
+        "support": 360
+      },
+      {
+        "scenario": "network_degradation",
+        "precision": 0.9814323607,
+        "recall": 0.7708333333,
+        "f1": 0.8634772462,
+        "support": 480
+      },
+      {
+        "scenario": "normal",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1440
+      },
+      {
+        "scenario": "payment_latency",
+        "precision": 0.5808080808,
+        "recall": 0.9583333333,
+        "f1": 0.7232704403,
+        "support": 120
+      }
+    ],
+    "largest_error_pairs": [
+      {
+        "actual_scenario": "network_degradation",
+        "predicted_scenario": "database_saturation",
+        "count": 80,
+        "actual_class_error_percent": 16.6666666667
+      },
+      {
+        "actual_scenario": "database_failure",
+        "predicted_scenario": "payment_latency",
+        "count": 53,
+        "actual_class_error_percent": 14.7222222222
+      },
+      {
+        "actual_scenario": "network_degradation",
+        "predicted_scenario": "payment_latency",
+        "count": 30,
+        "actual_class_error_percent": 6.25
+      },
+      {
+        "actual_scenario": "database_failure",
+        "predicted_scenario": "database_saturation",
+        "count": 4,
+        "actual_class_error_percent": 1.1111111111
+      },
+      {
+        "actual_scenario": "payment_latency",
+        "predicted_scenario": "network_degradation",
+        "count": 4,
+        "actual_class_error_percent": 3.3333333333
+      },
+      {
+        "actual_scenario": "database_saturation",
+        "predicted_scenario": "network_degradation",
+        "count": 3,
+        "actual_class_error_percent": 0.8333333333
+      },
+      {
+        "actual_scenario": "database_saturation",
+        "predicted_scenario": "database_failure",
+        "count": 2,
+        "actual_class_error_percent": 0.5555555556
+      },
+      {
+        "actual_scenario": "payment_latency",
+        "predicted_scenario": "database_failure",
+        "count": 1,
+        "actual_class_error_percent": 0.8333333333
+      }
+    ],
+    "confidence_summary": [
+      {
+        "actual_scenario": "auth_cpu_spike",
+        "prediction_correct": true,
+        "records": 120,
+        "mean_top_probability": 0.9991675042,
+        "median_top_probability": 1.0,
+        "p90_top_probability": 1.0,
+        "mean_probability_margin": 0.9985470098
+      },
+      {
+        "actual_scenario": "database_failure",
+        "prediction_correct": false,
+        "records": 57,
+        "mean_top_probability": 0.7312954181,
+        "median_top_probability": 0.736252078,
+        "p90_top_probability": 0.8272202721,
+        "mean_probability_margin": 0.4809200946
+      },
+      {
+        "actual_scenario": "database_failure",
+        "prediction_correct": true,
+        "records": 303,
+        "mean_top_probability": 0.9770308518,
+        "median_top_probability": 0.9961787807,
+        "p90_top_probability": 1.0,
+        "mean_probability_margin": 0.9582378802
+      },
+      {
+        "actual_scenario": "database_saturation",
+        "prediction_correct": false,
+        "records": 5,
+        "mean_top_probability": 0.5442350188,
+        "median_top_probability": 0.5416409953,
+        "p90_top_probability": 0.5832434848,
+        "mean_probability_margin": 0.1015211508
+      },
+      {
+        "actual_scenario": "database_saturation",
+        "prediction_correct": true,
+        "records": 355,
+        "mean_top_probability": 0.8643416585,
+        "median_top_probability": 0.9365228098,
+        "p90_top_probability": 1.0,
+        "mean_probability_margin": 0.7405837214
+      },
+      {
+        "actual_scenario": "network_degradation",
+        "prediction_correct": false,
+        "records": 110,
+        "mean_top_probability": 0.6489958321,
+        "median_top_probability": 0.6601103364,
+        "p90_top_probability": 0.717924509,
+        "mean_probability_margin": 0.3115205061
+      },
+      {
+        "actual_scenario": "network_degradation",
+        "prediction_correct": true,
+        "records": 370,
+        "mean_top_probability": 0.9551624033,
+        "median_top_probability": 0.9767079558,
+        "p90_top_probability": 0.9965422919,
+        "mean_probability_margin": 0.9170106824
+      },
+      {
+        "actual_scenario": "normal",
+        "prediction_correct": true,
+        "records": 1440,
+        "mean_top_probability": 0.9996449859,
+        "median_top_probability": 1.0,
+        "p90_top_probability": 1.0,
+        "mean_probability_margin": 0.9994058472
+      },
+      {
+        "actual_scenario": "payment_latency",
+        "prediction_correct": false,
+        "records": 5,
+        "mean_top_probability": 0.6239121337,
+        "median_top_probability": 0.6260477995,
+        "p90_top_probability": 0.6665750518,
+        "mean_probability_margin": 0.2775419261
+      },
+      {
+        "actual_scenario": "payment_latency",
+        "prediction_correct": true,
+        "records": 115,
+        "mean_top_probability": 0.7818970058,
+        "median_top_probability": 0.7793307544,
+        "p90_top_probability": 0.9678465041,
+        "mean_probability_margin": 0.5820036361
+      }
+    ],
+    "top_feature_importances": [
+      {
+        "feature": "numeric__latency_error_interaction",
+        "importance": 0.1668964466
+      },
+      {
+        "feature": "numeric__error_rate",
+        "importance": 0.1560010955
+      },
+      {
+        "feature": "numeric__latency_ms",
+        "importance": 0.1410153077
+      },
+      {
+        "feature": "numeric__log1p_latency_ms",
+        "importance": 0.1397910222
+      },
+      {
+        "feature": "numeric__cpu_percent",
+        "importance": 0.0648696461
+      },
+      {
+        "feature": "service__service_name_payment-service",
+        "importance": 0.0602433338
+      },
+      {
+        "feature": "numeric__cpu_memory_gap",
+        "importance": 0.0567177443
+      },
+      {
+        "feature": "numeric__resource_pressure_mean",
+        "importance": 0.0546220539
+      },
+      {
+        "feature": "numeric__error_requests_per_second",
+        "importance": 0.0535724117
+      },
+      {
+        "feature": "service__service_name_auth-service",
+        "importance": 0.0376509233
+      },
+      {
+        "feature": "numeric__memory_percent",
+        "importance": 0.0215699616
+      },
+      {
+        "feature": "service__service_name_order-service",
+        "importance": 0.0201085288
+      },
+      {
+        "feature": "service__service_name_database-service",
+        "importance": 0.0195384662
+      },
+      {
+        "feature": "numeric__log1p_request_rate",
+        "importance": 0.0038249862
+      },
+      {
+        "feature": "numeric__request_rate",
+        "importance": 0.0035780721
+      }
+    ]
+  },
+  "focus_class": {
+    "scenario": "network_degradation",
+    "support": 480,
+    "correct": 370,
+    "errors": 110,
+    "recall_percent": 77.0833,
+    "error_destinations": [
+      {
+        "actual_scenario": "network_degradation",
+        "predicted_scenario": "database_saturation",
+        "count": 80,
+        "actual_class_error_percent": 16.6666666667
+      },
+      {
+        "actual_scenario": "network_degradation",
+        "predicted_scenario": "payment_latency",
+        "count": 30,
+        "actual_class_error_percent": 6.25
+      }
+    ],
+    "errors_by_service_and_destination": [
+      {
+        "candidate_prediction": "database_saturation",
+        "service_name": "order-service",
+        "records": 31,
+        "records_percent_of_network_class": 6.4583333333
+      },
+      {
+        "candidate_prediction": "database_saturation",
+        "service_name": "payment-service",
+        "records": 49,
+        "records_percent_of_network_class": 10.2083333333
+      },
+      {
+        "candidate_prediction": "network_degradation",
+        "service_name": "auth-service",
+        "records": 120,
+        "records_percent_of_network_class": 25.0
+      },
+      {
+        "candidate_prediction": "network_degradation",
+        "service_name": "database-service",
+        "records": 120,
+        "records_percent_of_network_class": 25.0
+      },
+      {
+        "candidate_prediction": "network_degradation",
+        "service_name": "order-service",
+        "records": 89,
+        "records_percent_of_network_class": 18.5416666667
+      },
+      {
+        "candidate_prediction": "network_degradation",
+        "service_name": "payment-service",
+        "records": 41,
+        "records_percent_of_network_class": 8.5416666667
+      },
+      {
+        "candidate_prediction": "payment_latency",
+        "service_name": "payment-service",
+        "records": 30,
+        "records_percent_of_network_class": 6.25
+      }
+    ],
+    "feature_profiles_by_destination_and_service": [
+      {
+        "candidate_prediction": "database_saturation",
+        "service_name": "order-service",
+        "records": 31,
+        "correct_predictions": false,
+        "cpu_percent_median": 29.54,
+        "cpu_percent_q25": 14.775,
+        "cpu_percent_q75": 40.545,
+        "memory_percent_median": 39.9,
+        "memory_percent_q25": 33.17,
+        "memory_percent_q75": 55.555,
+        "latency_ms_median": 759.89,
+        "latency_ms_q25": 594.25,
+        "latency_ms_q75": 833.09,
+        "error_rate_median": 0.1417,
+        "error_rate_q25": 0.11905,
+        "error_rate_q75": 0.18065,
+        "request_rate_median": 107.72,
+        "request_rate_q25": 58.44,
+        "request_rate_q75": 153.76,
+        "mean_top_probability": 0.6725747686,
+        "mean_probability_margin": 0.3493514264
+      },
+      {
+        "candidate_prediction": "database_saturation",
+        "service_name": "payment-service",
+        "records": 49,
+        "correct_predictions": false,
+        "cpu_percent_median": 34.17,
+        "cpu_percent_q25": 24.66,
+        "cpu_percent_q75": 41.93,
+        "memory_percent_median": 46.94,
+        "memory_percent_q25": 35.73,
+        "memory_percent_q75": 53.81,
+        "latency_ms_median": 698.78,
+        "latency_ms_q25": 610.11,
+        "latency_ms_q75": 788.91,
+        "error_rate_median": 0.1416,
+        "error_rate_q25": 0.1056,
+        "error_rate_q75": 0.1766,
+        "request_rate_median": 114.33,
+        "request_rate_q25": 81.77,
+        "request_rate_q75": 144.64,
+        "mean_top_probability": 0.6697265646,
+        "mean_probability_margin": 0.3523776612
+      },
+      {
+        "candidate_prediction": "network_degradation",
+        "service_name": "auth-service",
+        "records": 120,
+        "correct_predictions": true,
+        "cpu_percent_median": 34.41,
+        "cpu_percent_q25": 22.5075,
+        "cpu_percent_q75": 44.825,
+        "memory_percent_median": 46.61,
+        "memory_percent_q25": 36.6975,
+        "memory_percent_q75": 56.6225,
+        "latency_ms_median": 1015.73,
+        "latency_ms_q25": 743.1275,
+        "latency_ms_q75": 1211.8725,
+        "error_rate_median": 0.1358,
+        "error_rate_q25": 0.084825,
+        "error_rate_q75": 0.171675,
+        "request_rate_median": 89.555,
+        "request_rate_q25": 48.18,
+        "request_rate_q75": 140.28,
+        "mean_top_probability": 0.977150156,
+        "mean_probability_margin": 0.9581835258
+      },
+      {
+        "candidate_prediction": "network_degradation",
+        "service_name": "database-service",
+        "records": 120,
+        "correct_predictions": true,
+        "cpu_percent_median": 32.995,
+        "cpu_percent_q25": 22.0325,
+        "cpu_percent_q75": 43.3025,
+        "memory_percent_median": 46.535,
+        "memory_percent_q25": 34.8525,
+        "memory_percent_q75": 59.6525,
+        "latency_ms_median": 988.255,
+        "latency_ms_q25": 724.525,
+        "latency_ms_q75": 1233.4925,
+        "error_rate_median": 0.12765,
+        "error_rate_q25": 0.08305,
+        "error_rate_q75": 0.166575,
+        "request_rate_median": 90.46,
+        "request_rate_q25": 56.785,
+        "request_rate_q75": 128.755,
+        "mean_top_probability": 0.9716087585,
+        "mean_probability_margin": 0.9452794209
+      },
+      {
+        "candidate_prediction": "network_degradation",
+        "service_name": "order-service",
+        "records": 89,
+        "correct_predictions": true,
+        "cpu_percent_median": 29.7,
+        "cpu_percent_q25": 21.07,
+        "cpu_percent_q75": 41.04,
+        "memory_percent_median": 49.1,
+        "memory_percent_q25": 37.85,
+        "memory_percent_q75": 60.4,
+        "latency_ms_median": 1184.42,
+        "latency_ms_q25": 1006.46,
+        "latency_ms_q75": 1310.57,
+        "error_rate_median": 0.1211,
+        "error_rate_q25": 0.0771,
+        "error_rate_q75": 0.1641,
+        "request_rate_median": 105.65,
+        "request_rate_q25": 60.97,
+        "request_rate_q75": 141.02,
+        "mean_top_probability": 0.9608299956,
+        "mean_probability_margin": 0.9343976983
+      },
+      {
+        "candidate_prediction": "network_degradation",
+        "service_name": "payment-service",
+        "records": 41,
+        "correct_predictions": true,
+        "cpu_percent_median": 33.51,
+        "cpu_percent_q25": 23.28,
+        "cpu_percent_q75": 42.57,
+        "memory_percent_median": 41.17,
+        "memory_percent_q25": 30.72,
+        "memory_percent_q75": 59.7,
+        "latency_ms_median": 1177.82,
+        "latency_ms_q25": 984.17,
+        "latency_ms_q75": 1282.0,
+        "error_rate_median": 0.0766,
+        "error_rate_q25": 0.062,
+        "error_rate_q75": 0.0873,
+        "request_rate_median": 84.85,
+        "request_rate_q25": 54.68,
+        "request_rate_q75": 112.29,
+        "mean_top_probability": 0.8303695089,
+        "mean_probability_margin": 0.6760244811
+      },
+      {
+        "candidate_prediction": "payment_latency",
+        "service_name": "payment-service",
+        "records": 30,
+        "correct_predictions": false,
+        "cpu_percent_median": 37.785,
+        "cpu_percent_q25": 24.185,
+        "cpu_percent_q75": 44.39,
+        "memory_percent_median": 45.025,
+        "memory_percent_q25": 37.815,
+        "memory_percent_q75": 54.85,
+        "latency_ms_median": 1134.92,
+        "latency_ms_q25": 1024.0275,
+        "latency_ms_q75": 1292.695,
+        "error_rate_median": 0.16445,
+        "error_rate_q25": 0.128075,
+        "error_rate_q75": 0.182875,
+        "request_rate_median": 103.405,
+        "request_rate_q25": 66.0675,
+        "request_rate_q75": 141.2525,
+        "mean_top_probability": 0.5907707346,
+        "mean_probability_margin": 0.2056952018
+      }
+    ]
+  },
+  "interpretation_notes": [
+    "This is descriptive error analysis of the fixed Task 60 holdout; no model is retrained.",
+    "Feature importance is global tree impurity importance, not causal attribution.",
+    "Classifier probability values are raw Random Forest probabilities and are not asserted to be calibrated.",
+    "Holdout labels are simulator-generated and are not independently adjudicated production ground truth.",
+    "The Task 60 candidate artifact is not promoted or modified."
+  ],
+  "safety": {
+    "production_models_modified": false,
+    "candidate_models_modified": false,
+    "api_called": false,
+    "sqlite_read_or_written": false,
+    "model_training_performed": false
+  },
+  "output_dir": "C:\\Users\\Patil\\Desktop\\CODES\\TraceGuard-phase1-starter\\TraceGuard\\reports\\task66"
+}

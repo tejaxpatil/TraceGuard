@@ -1,0 +1,5 @@
+condition,records,accuracy,balanced_accuracy,macro_f1,network_degradation_recall,normal_recall
+relative_noise_5pct,2880,1.0,1.0,1.0,1.0,1.0
+relative_noise_10pct,2880,0.9989583333333333,0.9986111111111112,0.9986110869980381,1.0,1.0
+relative_noise_20pct,2880,0.9934027777777777,0.9916666666666667,0.9916692252921441,0.9916666666666667,1.0
+normal_profile_drift_on_normal_records,2880,1.0,1.0,1.0,1.0,1.0

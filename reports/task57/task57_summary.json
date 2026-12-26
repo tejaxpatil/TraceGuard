@@ -1,0 +1,50 @@
+{
+  "generated_at_utc": "2026-12-23T11:42:02.281060+00:00",
+  "dataset": "data\\processed\\traceguard_dataset.csv",
+  "dataset_records": 1356,
+  "scenario_distribution": {
+    "auth_cpu_spike": 232,
+    "database_failure": 224,
+    "database_saturation": 220,
+    "network_degradation": 232,
+    "normal": 232,
+    "payment_latency": 216
+  },
+  "runtime": {
+    "python": "3.12.10",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "split_method": "per-scenario chronological 60/20/20; classifier candidates selected on validation macro-F1; Isolation Forest contamination selected on validation balanced accuracy; final comparisons use the last 20% holdout",
+  "classifier": {
+    "baseline_holdout_accuracy": 0.5620437956204379,
+    "baseline_holdout_macro_f1": 0.5648943976430473,
+    "candidate_holdout_accuracy": 0.551094890510949,
+    "candidate_holdout_macro_f1": 0.5571023085978953,
+    "holdout_macro_f1_delta": -0.00779208904515194,
+    "candidate_parameters": {
+      "name": "extra_trees_depth16_features80",
+      "family": "ExtraTreesClassifier",
+      "n_estimators": 500,
+      "max_depth": 16,
+      "min_samples_leaf": 2,
+      "max_features": 0.8,
+      "class_weight": "balanced_subsample"
+    },
+    "candidate_path": "reports\\task57\\candidates\\scenario_classifier_candidate.joblib"
+  },
+  "anomaly_detector": {
+    "baseline_contamination": 0.25,
+    "selected_candidate_contamination": 0.05,
+    "baseline_holdout_balanced_accuracy": 0.7097197488049489,
+    "candidate_holdout_balanced_accuracy": 0.7023151185678133,
+    "holdout_balanced_accuracy_delta": -0.007404630237135668,
+    "baseline_holdout_f1": 0.7939698492462312,
+    "candidate_holdout_f1": 0.6666666666666666,
+    "candidate_path": "reports\\task57\\candidates\\anomaly_detector_candidate.joblib"
+  },
+  "deployed_models_modified": false,
+  "report_directory": "reports\\task57",
+  "interpretation_note": "Do not promote a candidate solely because validation improved. Compare the final holdout metrics, per-class/per-scenario performance, specificity and recall. All results are based on synthetic telemetry."
+}

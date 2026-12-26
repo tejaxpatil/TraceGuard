@@ -1,0 +1,54 @@
+{
+  "source_dataset": "C:\\Users\\Patil\\Desktop\\CODES\\TraceGuard-phase1-starter\\TraceGuard\\data\\processed\\traceguard_dataset.csv",
+  "output_dataset": "C:\\Users\\Patil\\Desktop\\CODES\\TraceGuard-phase1-starter\\TraceGuard\\data\\processed\\traceguard_event_level_dataset.csv",
+  "records": 1356,
+  "scenario_context_counts": {
+    "auth_cpu_spike": 232,
+    "network_degradation": 232,
+    "normal": 232,
+    "database_failure": 224,
+    "database_saturation": 220,
+    "payment_latency": 216
+  },
+  "event_scenario_counts": {
+    "normal": 789,
+    "network_degradation": 232,
+    "database_failure": 168,
+    "auth_cpu_spike": 58,
+    "database_saturation": 55,
+    "payment_latency": 54
+  },
+  "status_counts": {
+    "healthy": 789,
+    "degraded": 567
+  },
+  "anomaly_records": 567,
+  "normal_records": 789,
+  "anomaly_prevalence": 0.41814159292035397,
+  "degraded_services_by_context": {
+    "auth_cpu_spike": [
+      "auth-service"
+    ],
+    "database_failure": [
+      "database-service",
+      "order-service",
+      "payment-service"
+    ],
+    "database_saturation": [
+      "database-service"
+    ],
+    "network_degradation": [
+      "auth-service",
+      "database-service",
+      "order-service",
+      "payment-service"
+    ],
+    "normal": [],
+    "payment_latency": [
+      "payment-service"
+    ]
+  },
+  "label_definition": "healthy service event -> normal; degraded/down service event -> its scenario_context",
+  "leakage_control": "status, scenario_context, host and is_anomaly are not model input features",
+  "original_dataset_modified": false
+}

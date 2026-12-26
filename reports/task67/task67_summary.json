@@ -1,0 +1,345 @@
+{
+  "task": 67,
+  "title": "Independent-seed cross-service context feature experiment",
+  "evaluation_mode": "offline_independent_seed_holdout",
+  "provenance": {
+    "generator_seed": 20261267,
+    "split_seed": 67025,
+    "dataset_sha256": "b593d24386ed18cf8a860c5243f1b61025619669ddaa7d5c5ff7f746416ddd46",
+    "records": 14400,
+    "runs": 180,
+    "holdout_records": 2880,
+    "holdout_runs": 36,
+    "target": "event_scenario",
+    "label_source": "simulator-generated event_scenario labels"
+  },
+  "feature_design": {
+    "raw_event_features": [
+      "cpu_percent",
+      "memory_percent",
+      "latency_ms",
+      "error_rate",
+      "request_rate",
+      "service_name"
+    ],
+    "event_engineered_features": [
+      "cpu_percent",
+      "memory_percent",
+      "latency_ms",
+      "error_rate",
+      "request_rate",
+      "log1p_latency_ms",
+      "log1p_request_rate",
+      "error_requests_per_second",
+      "resource_pressure_mean",
+      "cpu_memory_gap",
+      "latency_error_interaction"
+    ],
+    "cross_service_features": [
+      "peer_cpu_percent_mean",
+      "peer_cpu_percent_median",
+      "peer_cpu_percent_max",
+      "peer_cpu_percent_std",
+      "peer_memory_percent_mean",
+      "peer_memory_percent_median",
+      "peer_memory_percent_max",
+      "peer_memory_percent_std",
+      "peer_latency_ms_mean",
+      "peer_latency_ms_median",
+      "peer_latency_ms_max",
+      "peer_latency_ms_std",
+      "peer_error_rate_mean",
+      "peer_error_rate_median",
+      "peer_error_rate_max",
+      "peer_error_rate_std",
+      "peer_request_rate_mean",
+      "peer_request_rate_median",
+      "peer_request_rate_max",
+      "peer_request_rate_std",
+      "snapshot_cpu_percent_mean",
+      "snapshot_cpu_percent_max",
+      "snapshot_cpu_percent_std",
+      "snapshot_memory_percent_mean",
+      "snapshot_memory_percent_max",
+      "snapshot_memory_percent_std",
+      "snapshot_latency_ms_mean",
+      "snapshot_latency_ms_max",
+      "snapshot_latency_ms_std",
+      "snapshot_error_rate_mean",
+      "snapshot_error_rate_max",
+      "snapshot_error_rate_std",
+      "latency_vs_peer_median",
+      "latency_delta_vs_peer_median",
+      "error_vs_peer_median",
+      "error_delta_vs_peer_median",
+      "cpu_vs_peer_mean",
+      "memory_vs_peer_mean",
+      "peer_latency_range",
+      "peer_error_range",
+      "service_latency_rank_fraction",
+      "service_error_rank_fraction"
+    ],
+    "snapshot_alignment": [
+      "run_id",
+      "step_index",
+      "timestamp"
+    ],
+    "expected_services_per_snapshot": [
+      "auth-service",
+      "order-service",
+      "payment-service",
+      "database-service"
+    ],
+    "uses_labels_or_status": false,
+    "uses_future_rows": false
+  },
+  "models": {
+    "task60_frozen_candidate": {
+      "records": 2880,
+      "accuracy": 0.9302083333333333,
+      "balanced_accuracy": 0.9171296296296297,
+      "macro_f1": 0.8864602380800143,
+      "weighted_f1": 0.9319607622516815,
+      "per_class": {
+        "auth_cpu_spike": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 120
+        },
+        "database_failure": {
+          "precision": 0.9871382636655949,
+          "recall": 0.8527777777777777,
+          "f1": 0.9150521609538003,
+          "support": 360
+        },
+        "database_saturation": {
+          "precision": 0.778021978021978,
+          "recall": 0.9833333333333333,
+          "f1": 0.8687116564417178,
+          "support": 360
+        },
+        "network_degradation": {
+          "precision": 0.9772727272727273,
+          "recall": 0.7166666666666667,
+          "f1": 0.8269230769230769,
+          "support": 480
+        },
+        "normal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1440
+        },
+        "payment_latency": {
+          "precision": 0.5643564356435643,
+          "recall": 0.95,
+          "f1": 0.7080745341614907,
+          "support": 120
+        }
+      },
+      "confusion_matrix": [
+        [
+          120,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          307,
+          10,
+          0,
+          0,
+          43
+        ],
+        [
+          0,
+          3,
+          354,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          91,
+          344,
+          0,
+          45
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1440,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          5,
+          0,
+          114
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "auth_cpu_spike",
+        "database_failure",
+        "database_saturation",
+        "network_degradation",
+        "normal",
+        "payment_latency"
+      ]
+    },
+    "task67_cross_service_candidate": {
+      "records": 2880,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "per_class": {
+        "auth_cpu_spike": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 120
+        },
+        "database_failure": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 360
+        },
+        "database_saturation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 360
+        },
+        "network_degradation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 480
+        },
+        "normal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1440
+        },
+        "payment_latency": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 120
+        }
+      },
+      "confusion_matrix": [
+        [
+          120,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          360,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          360,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          480,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1440,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          120
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "auth_cpu_spike",
+        "database_failure",
+        "database_saturation",
+        "network_degradation",
+        "normal",
+        "payment_latency"
+      ]
+    },
+    "task67_minus_task60": {
+      "accuracy": 0.0697916666666667,
+      "balanced_accuracy": 0.08287037037037026,
+      "macro_f1": 0.11353976191998572,
+      "weighted_f1": 0.06803923774831855
+    }
+  },
+  "network_degradation_focus": {
+    "support": 480,
+    "task60_recall": 0.7166666666666667,
+    "task67_recall": 1.0,
+    "task60_error_destinations": [
+      {
+        "predicted_as": "database_saturation",
+        "count": 91,
+        "percent_of_network_class": 18.958333333333332
+      },
+      {
+        "predicted_as": "payment_latency",
+        "count": 45,
+        "percent_of_network_class": 9.375
+      }
+    ],
+    "task67_error_destinations": []
+  },
+  "promotion_review_status": "EXPERIMENTAL_CANDIDATE_REQUIRES_REVIEW",
+  "safety": {
+    "production_models_modified": false,
+    "task60_candidate_modified": false,
+    "api_called": false,
+    "sqlite_accessed": false,
+    "deployed_inference_changed": false
+  },
+  "limitations": [
+    "Both models are compared on the same independent-seed holdout, with run-level split isolation.",
+    "The Task 67 model is trained only on the new seed's train and validation runs; the holdout is excluded from fitting.",
+    "Labels are simulator-generated and do not establish production accuracy.",
+    "Task 67 is an experimental candidate; it is not promoted or wired into production or shadow inference.",
+    "Cross-service features require aligned telemetry snapshots from all four services; missing-service fallback is not implemented.",
+    "The feature hypothesis was informed by prior Task 66 error analysis; the new-seed holdout reduces reuse of the Task 60 holdout but remains within the same simulator family."
+  ],
+  "output_dir": "C:\\Users\\Patil\\Desktop\\CODES\\TraceGuard-phase1-starter\\TraceGuard\\reports\\task67"
+}

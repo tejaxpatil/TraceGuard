@@ -1,0 +1,2 @@
+drift_profile,normal_records,candidate_normal_false_positive_rate,deployed_normal_false_positive_rate,classifier_normal_as_fault_rate
+normal_cpu_plus6_memory_plus4_latency_x1.25_error_plus0.005_request_x1.10,1440,0.3680555555555556,0.6284722222222222,0.0

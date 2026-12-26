@@ -1,0 +1,295 @@
+{
+  "task": 83,
+  "title": "TraceGuard final integrated system validation",
+  "base_url": "http://localhost:8000",
+  "mode": "read_only_smoke_validation",
+  "started_at_utc": "2026-12-26T10:02:51.402516+00:00",
+  "checks_passed": 24,
+  "checks_total": 24,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "name": "api_health",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      }
+    },
+    {
+      "name": "sqlite_connected",
+      "passed": true,
+      "details": {
+        "telemetry_records": 238,
+        "intelligence_records": 238
+      }
+    },
+    {
+      "name": "legacy_shadow_status",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      }
+    },
+    {
+      "name": "legacy_shadow_candidate_ready",
+      "passed": true,
+      "details": {
+        "enabled": true,
+        "ready": true,
+        "classifier_artifact": "task60_event_classifier_candidate.joblib",
+        "anomaly_artifact": "task60_anomaly_detector_candidate.joblib",
+        "anomaly_threshold": 0.04978680397650337,
+        "production_decisions_modified": false
+      }
+    },
+    {
+      "name": "legacy_shadow_stats",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      }
+    },
+    {
+      "name": "cross_service_snapshot_status",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      }
+    },
+    {
+      "name": "task69_snapshot_candidate_ready",
+      "passed": true,
+      "details": {
+        "enabled": true,
+        "ready": true,
+        "classifier_artifact": "task69_resilient_cross_service_classifier_candidate.joblib",
+        "minimum_services": 3,
+        "maximum_services": 4,
+        "maximum_timestamp_skew_seconds": 1.25,
+        "request_event_limit": 4,
+        "buffering_mode": "single-request-explicit-snapshot",
+        "idempotency": "snapshot_id_and_payload_sha256",
+        "monitoring": {
+          "enabled": true,
+          "mode": "shadow_only",
+          "slow_snapshot_threshold_ms": 1000.0,
+          "low_confidence_threshold": 0.6,
+          "non_normal_prediction_is_confirmed_incident": false,
+          "production_alerts_modified": false,
+          "retention_limit": 10000,
+          "correlated_episodes_enabled": true,
+          "correlation_mode": "fixed_window_signature_grouping"
+        },
+        "production_decisions_modified": false,
+        "security": {
+          "environment": "development",
+          "authentication_required": false,
+          "api_key_configured": false,
+          "api_key_value_exposed": false,
+          "max_request_bytes": 65536,
+          "rate_limit_per_minute_per_client": 120,
+          "security_headers_enabled": true,
+          "production_shadow_decisions_enabled": false
+        }
+      }
+    },
+    {
+      "name": "snapshot_stats_before",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      }
+    },
+    {
+      "name": "snapshot_history",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      }
+    },
+    {
+      "name": "monitor_status",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      }
+    },
+    {
+      "name": "monitor_stats",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      }
+    },
+    {
+      "name": "monitor_alerts",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      }
+    },
+    {
+      "name": "episode_stats",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      }
+    },
+    {
+      "name": "episode_history",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      }
+    },
+    {
+      "name": "shadow_monitoring_enabled",
+      "passed": true,
+      "details": {
+        "enabled": true,
+        "mode": "shadow_only",
+        "slow_snapshot_threshold_ms": 1000.0,
+        "low_confidence_threshold": 0.6,
+        "non_normal_prediction_is_confirmed_incident": false,
+        "production_alerts_modified": false,
+        "retention_limit": 10000,
+        "correlated_episodes_enabled": true,
+        "correlation_mode": "fixed_window_signature_grouping",
+        "security": {
+          "environment": "development",
+          "authentication_required": false,
+          "api_key_configured": false,
+          "api_key_value_exposed": false,
+          "max_request_bytes": 65536,
+          "rate_limit_per_minute_per_client": 120,
+          "security_headers_enabled": true,
+          "production_shadow_decisions_enabled": false
+        }
+      }
+    },
+    {
+      "name": "monitoring_stats_shape",
+      "passed": true,
+      "details": [
+        "total_findings",
+        "open",
+        "acknowledged",
+        "resolved",
+        "by_severity",
+        "active_by_type",
+        "retention_limit",
+        "production_alerts_modified"
+      ]
+    },
+    {
+      "name": "episode_stats_shape",
+      "passed": true,
+      "details": [
+        "total_episodes",
+        "open",
+        "acknowledged",
+        "resolved",
+        "grouped_findings",
+        "suppressed_findings",
+        "noise_reduction_percent",
+        "active_by_severity",
+        "correlation_window_seconds",
+        "mode",
+        "production_alerts_modified"
+      ]
+    },
+    {
+      "name": "snapshot_history_shape",
+      "passed": true,
+      "details": [
+        "count",
+        "total",
+        "limit",
+        "offset",
+        "results"
+      ]
+    },
+    {
+      "name": "monitor_alert_history_shape",
+      "passed": true,
+      "details": [
+        "count",
+        "total",
+        "limit",
+        "offset",
+        "results"
+      ]
+    },
+    {
+      "name": "episode_history_shape",
+      "passed": true,
+      "details": [
+        "count",
+        "total",
+        "limit",
+        "offset",
+        "results"
+      ]
+    },
+    {
+      "name": "prometheus_metrics_endpoint",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      }
+    },
+    {
+      "name": "security_headers",
+      "passed": true,
+      "details": {
+        "http_status": 200,
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "no-referrer",
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "name": "api_health_after",
+      "passed": true,
+      "details": {
+        "http_status": 200
+      }
+    },
+    {
+      "name": "production_telemetry_counts_unchanged",
+      "passed": true,
+      "details": {
+        "before": {
+          "telemetry_records": 238,
+          "intelligence_records": 238
+        },
+        "after": {
+          "telemetry_records": 238,
+          "intelligence_records": 238
+        }
+      }
+    }
+  ],
+  "request_timings_ms": {
+    "api_health": 67.96,
+    "legacy_shadow_status": 3.86,
+    "legacy_shadow_stats": 25.21,
+    "cross_service_snapshot_status": 21.24,
+    "snapshot_stats_before": 35.65,
+    "snapshot_history": 28.15,
+    "monitor_status": 4.1,
+    "monitor_stats": 48.52,
+    "monitor_alerts": 48.54,
+    "episode_stats": 67.49,
+    "episode_history": 52.37,
+    "api_health_after": 38.59
+  },
+  "idempotency_probe": null,
+  "limitations": [
+    "This validates the local development deployment, not external production security or multi-host scale.",
+    "One unique synthetic cross-service shadow snapshot is written when --read-only is not specified.",
+    "No production telemetry endpoint, production model, production alert decision or SQLite production telemetry row is intentionally modified."
+  ],
+  "errors": []
+}

@@ -1,0 +1,92 @@
+{
+  "task": 68,
+  "title": "Task 67 cross-service candidate robustness and readiness evaluation",
+  "mode": "offline_read_only",
+  "runtime": {
+    "scikit_learn": "1.9.1"
+  },
+  "multi_seed": {
+    "seeds": [
+      20261268,
+      20261269,
+      20261270,
+      20261271,
+      20261272
+    ],
+    "holdout_records_per_seed": 2880,
+    "holdout_runs_per_seed": 36,
+    "task67_accuracy_mean": 1.0,
+    "task67_accuracy_std": 0.0,
+    "task67_balanced_accuracy_mean": 1.0,
+    "task67_macro_f1_mean": 1.0,
+    "task67_network_recall_mean": 1.0
+  },
+  "stress_tests": [
+    {
+      "condition": "relative_noise_5pct",
+      "records": 2880,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "network_degradation_recall": 1.0,
+      "normal_recall": 1.0
+    },
+    {
+      "condition": "relative_noise_10pct",
+      "records": 2880,
+      "accuracy": 0.9989583333333333,
+      "balanced_accuracy": 0.9986111111111112,
+      "macro_f1": 0.9986110869980381,
+      "network_degradation_recall": 1.0,
+      "normal_recall": 1.0
+    },
+    {
+      "condition": "relative_noise_20pct",
+      "records": 2880,
+      "accuracy": 0.9934027777777777,
+      "balanced_accuracy": 0.9916666666666667,
+      "macro_f1": 0.9916692252921441,
+      "network_degradation_recall": 0.9916666666666667,
+      "normal_recall": 1.0
+    },
+    {
+      "condition": "normal_profile_drift_on_normal_records",
+      "records": 2880,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "network_degradation_recall": 1.0,
+      "normal_recall": 1.0
+    }
+  ],
+  "snapshot_availability": {
+    "complete_snapshots": 720,
+    "one_peer_missing": {
+      "rejected_by_feature_builder": true,
+      "would_abstain_snapshots": 720,
+      "reason": "Snapshot ('normal-run-011', 0) must contain exactly one row for each expected service; found ['auth-service', 'payment-service', 'database-service']."
+    },
+    "one_peer_timestamp_skewed_1s": {
+      "rejected_by_feature_builder": true,
+      "would_abstain_snapshots": 720,
+      "reason": "Snapshot ('normal-run-011', 0) contains misaligned timestamps."
+    }
+  },
+  "limitations": [
+    "All labels are simulator-generated and all seeds use the same simulator family.",
+    "Noise and drift stresses are synthetic perturbations, not measured field-noise distributions.",
+    "Missing-peer and timestamp-skew cases are currently rejected; the feature builder does not provide imputation or asynchronous window alignment.",
+    "A 100% Task 67 result on the original simulator holdout is not evidence of production accuracy.",
+    "No model was retrained or modified in Task 68; production and candidate artifacts were loaded read-only."
+  ],
+  "safety": {
+    "production_models_modified": false,
+    "task60_candidate_modified": false,
+    "task67_candidate_modified": false,
+    "api_called": false,
+    "sqlite_accessed": false,
+    "training_performed": false,
+    "promotion_performed": false
+  },
+  "output_dir": "C:\\Users\\Patil\\Desktop\\CODES\\TraceGuard-phase1-starter\\TraceGuard\\reports\\task68"
+}

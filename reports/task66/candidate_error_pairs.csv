@@ -1,0 +1,9 @@
+actual_scenario,predicted_scenario,count,actual_class_error_percent
+network_degradation,database_saturation,80,16.666666666666664
+database_failure,payment_latency,53,14.722222222222223
+network_degradation,payment_latency,30,6.25
+database_failure,database_saturation,4,1.1111111111111112
+payment_latency,network_degradation,4,3.3333333333333335
+database_saturation,network_degradation,3,0.8333333333333334
+database_saturation,database_failure,2,0.5555555555555556
+payment_latency,database_failure,1,0.8333333333333334

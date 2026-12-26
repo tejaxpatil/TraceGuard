@@ -1,0 +1,32 @@
+{
+  "task": 84,
+  "title": "TraceGuard duplicate and patch-extraction cleanup",
+  "created_at_utc": "2026-12-26T11:20:50.463926+00:00",
+  "project_root": "C:\\Users\\Patil\\Desktop\\CODES\\TraceGuard-phase1-starter\\TraceGuard",
+  "removed_patch_extraction_directories": [],
+  "removed_duplicate_or_legacy_files": [],
+  "retained_canonical_data": [],
+  "preserved_backup_moves": [],
+  "preserved_nonidentical_legacy_patch_versions": [],
+  "removed_cache_directories": [
+    ".pytest_cache",
+    "backend\\__pycache__",
+    "backend\\app\\__pycache__",
+    "ml_engine\\__pycache__",
+    "ml_engine\\evaluation\\__pycache__",
+    "ml_engine\\inference\\__pycache__",
+    "ml_engine\\preprocessing\\__pycache__",
+    "scripts\\__pycache__",
+    "simulator\\__pycache__",
+    "tests\\__pycache__"
+  ],
+  "remaining_nonempty_duplicate_hash_groups": [],
+  "preserved": [
+    ".venv",
+    "frontend/node_modules",
+    "frontend/dist",
+    "data/traceguard.db",
+    "models",
+    "reports except this cleanup manifest"
+  ]
+}

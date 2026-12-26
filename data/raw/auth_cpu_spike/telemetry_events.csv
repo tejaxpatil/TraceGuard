@@ -1,0 +1,9 @@
+timestamp,service_name,host,cpu_percent,memory_percent,latency_ms,error_rate,request_rate,status
+2026-11-22T14:30:47.378584Z,database-service,database-service-local,33.48,66.05,723.23,0.0599,163.57,degraded
+2026-11-22T14:30:47.378584Z,payment-service,payment-service-local,23.84,39.2,950.08,0.1052,151.28,degraded
+2026-11-22T14:30:47.378584Z,order-service,order-service-local,37.3,64.7,528.69,0.114,63.66,degraded
+2026-11-22T14:30:47.378584Z,auth-service,auth-service-local,41.28,67.22,1122.09,0.1989,148.28,degraded
+2026-11-22T14:30:49.381140Z,database-service,database-service-local,17.93,37.45,1177.17,0.0542,125.26,degraded
+2026-11-22T14:30:49.381140Z,payment-service,payment-service-local,8.11,37.79,837.39,0.083,173.97,degraded
+2026-11-22T14:30:49.381140Z,order-service,order-service-local,19.53,60.21,863.81,0.0565,172.26,degraded
+2026-11-22T14:30:49.381140Z,auth-service,auth-service-local,41.71,28.94,733.81,0.1853,50.23,degraded

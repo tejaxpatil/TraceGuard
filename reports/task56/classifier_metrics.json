@@ -1,0 +1,148 @@
+{
+  "model": "scenario_classifier.joblib",
+  "evaluation_method": "per-scenario chronological 80/20 split; saved model evaluated on the later 20% of each scenario",
+  "training_records": 1082,
+  "test_records": 274,
+  "labels": [
+    "auth_cpu_spike",
+    "database_failure",
+    "database_saturation",
+    "network_degradation",
+    "normal",
+    "payment_latency"
+  ],
+  "accuracy": 0.5620437956204379,
+  "macro_precision": 0.5715409414309899,
+  "macro_recall": 0.5604144279676194,
+  "macro_f1": 0.5648943976430473,
+  "weighted_f1": 0.5663583178052186,
+  "mean_top_class_probability": 0.6016626103996949,
+  "confidence_note": "Top-class predict_proba values are not calibrated confidence estimates.",
+  "majority_baseline_accuracy": 0.17153284671532848,
+  "majority_baseline_macro_f1": 0.04880581516095534,
+  "classification_report": {
+    "auth_cpu_spike": {
+      "precision": 0.42857142857142855,
+      "recall": 0.44680851063829785,
+      "f1-score": 0.4375,
+      "support": 47.0
+    },
+    "database_failure": {
+      "precision": 0.7560975609756098,
+      "recall": 0.6888888888888889,
+      "f1-score": 0.7209302325581395,
+      "support": 45.0
+    },
+    "database_saturation": {
+      "precision": 0.5263157894736842,
+      "recall": 0.45454545454545453,
+      "f1-score": 0.4878048780487805,
+      "support": 44.0
+    },
+    "network_degradation": {
+      "precision": 0.9782608695652174,
+      "recall": 0.9574468085106383,
+      "f1-score": 0.967741935483871,
+      "support": 47.0
+    },
+    "normal": {
+      "precision": 0.36,
+      "recall": 0.3829787234042553,
+      "f1-score": 0.3711340206185567,
+      "support": 47.0
+    },
+    "payment_latency": {
+      "precision": 0.38,
+      "recall": 0.4318181818181818,
+      "f1-score": 0.40425531914893614,
+      "support": 44.0
+    },
+    "accuracy": 0.5620437956204379,
+    "macro avg": {
+      "precision": 0.5715409414309899,
+      "recall": 0.5604144279676194,
+      "f1-score": 0.5648943976430473,
+      "support": 274.0
+    },
+    "weighted avg": {
+      "precision": 0.5727861423108281,
+      "recall": 0.5620437956204379,
+      "f1-score": 0.5663583178052186,
+      "support": 274.0
+    }
+  },
+  "confusion_matrix_labels_order": [
+    "auth_cpu_spike",
+    "database_failure",
+    "database_saturation",
+    "network_degradation",
+    "normal",
+    "payment_latency"
+  ],
+  "confusion_matrix": [
+    [
+      21,
+      0,
+      3,
+      0,
+      13,
+      10
+    ],
+    [
+      0,
+      31,
+      3,
+      1,
+      4,
+      6
+    ],
+    [
+      7,
+      2,
+      20,
+      0,
+      8,
+      7
+    ],
+    [
+      0,
+      0,
+      0,
+      45,
+      0,
+      2
+    ],
+    [
+      11,
+      4,
+      8,
+      0,
+      18,
+      6
+    ],
+    [
+      10,
+      4,
+      4,
+      0,
+      7,
+      19
+    ]
+  ],
+  "class_support": {
+    "auth_cpu_spike": 47,
+    "database_failure": 45,
+    "database_saturation": 44,
+    "network_degradation": 47,
+    "normal": 47,
+    "payment_latency": 44
+  },
+  "model_class_order": [
+    "auth_cpu_spike",
+    "database_failure",
+    "database_saturation",
+    "network_degradation",
+    "normal",
+    "payment_latency"
+  ]
+}

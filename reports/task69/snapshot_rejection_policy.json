@@ -1,0 +1,22 @@
+[
+  {
+    "condition": "two_peers_missing",
+    "snapshots_total": 720,
+    "snapshots_rejected": 720,
+    "snapshots_accepted": 0,
+    "rejection_reasons": {
+      "insufficient_services": 720
+    },
+    "policy": "require >= 3 services and timestamp span <= 1.25s"
+  },
+  {
+    "condition": "timestamp_skew_3s",
+    "snapshots_total": 720,
+    "snapshots_rejected": 720,
+    "snapshots_accepted": 0,
+    "rejection_reasons": {
+      "timestamp_skew_exceeded": 720
+    },
+    "policy": "require >= 3 services and timestamp span <= 1.25s"
+  }
+]

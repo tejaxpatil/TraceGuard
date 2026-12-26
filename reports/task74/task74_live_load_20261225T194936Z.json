@@ -1,0 +1,411 @@
+{
+  "task": 74,
+  "mode": "bounded_live_shadow_load_test",
+  "base_url": "http://localhost:8000",
+  "requested_snapshots": 40,
+  "concurrency": 4,
+  "request_event_count": 4,
+  "results": {
+    "completed": 40,
+    "successful": 40,
+    "rejected": 0,
+    "client_or_server_errors": 0,
+    "service_predictions_returned": 160,
+    "wall_time_seconds": 7.0966,
+    "throughput_snapshots_per_second": 5.6365,
+    "latency_mean_ms": 697.81,
+    "latency_p50_ms": 601.6688,
+    "latency_p95_ms": 1328.8627,
+    "latency_max_ms": 1382.9053
+  },
+  "storage": {
+    "before": {
+      "total_snapshots": 6,
+      "successful": 6,
+      "rejected": 0,
+      "failed": 0,
+      "average_duration_ms": 174.6415,
+      "last_success_at": "2026-12-25T19:32:19.634764+00:00",
+      "retention_limit": 5000
+    },
+    "after": {
+      "total_snapshots": 46,
+      "successful": 46,
+      "rejected": 0,
+      "failed": 0,
+      "average_duration_ms": 545.4233,
+      "last_success_at": "2026-12-25T19:49:36.332258+00:00",
+      "retention_limit": 5000
+    },
+    "configured_retention_limit": 5000
+  },
+  "request_results": [
+    {
+      "index": 0,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0000-aa656abb",
+      "duration_ms": 1047.3708,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 1,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0001-eab2b12b",
+      "duration_ms": 962.6238,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 2,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0002-815f3f56",
+      "duration_ms": 1007.537,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 3,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0003-7697fe40",
+      "duration_ms": 983.3462,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 4,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0004-cad53064",
+      "duration_ms": 1202.5696,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 5,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0005-5bbd34d5",
+      "duration_ms": 1326.8359,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 6,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0006-860e375f",
+      "duration_ms": 1367.3724,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 7,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0007-b30ed04c",
+      "duration_ms": 1382.9053,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 8,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0008-67ebeb19",
+      "duration_ms": 562.6039,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 9,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0009-7a7cd0dc",
+      "duration_ms": 499.9112,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 10,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0010-b99d82f6",
+      "duration_ms": 580.1714,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 11,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0011-c71f5347",
+      "duration_ms": 614.8887,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 12,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0012-cbdc4a9a",
+      "duration_ms": 497.2547,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 13,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0013-9c540c11",
+      "duration_ms": 570.0746,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 14,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0014-a9f74b04",
+      "duration_ms": 599.1143,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 15,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0015-b61bc7cf",
+      "duration_ms": 644.9555,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 16,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0016-30ee0fe7",
+      "duration_ms": 637.6498,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 17,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0017-08c6e3a4",
+      "duration_ms": 552.475,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 18,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0018-fdd5b8f7",
+      "duration_ms": 620.0662,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 19,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0019-7307bb04",
+      "duration_ms": 513.9441,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 20,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0020-0738cf78",
+      "duration_ms": 586.2978,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 21,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0021-44057f69",
+      "duration_ms": 544.0018,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 22,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0022-f0162c55",
+      "duration_ms": 604.2232,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 23,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0023-a8709b90",
+      "duration_ms": 665.1862,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 24,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0024-e6c26fb6",
+      "duration_ms": 575.5374,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 25,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0025-186f22fe",
+      "duration_ms": 604.8109,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 26,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0026-d62d057c",
+      "duration_ms": 580.2724,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 27,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0027-2e064f20",
+      "duration_ms": 534.4393,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 28,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0028-c147b6a8",
+      "duration_ms": 578.0999,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 29,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0029-43d7ec06",
+      "duration_ms": 575.0281,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 30,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0030-e3972a1f",
+      "duration_ms": 670.4246,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 31,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0031-580b3e50",
+      "duration_ms": 545.5458,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 32,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0032-589e1ef5",
+      "duration_ms": 674.0975,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 33,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0033-96e650b8",
+      "duration_ms": 646.1167,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 34,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0034-fbbdc730",
+      "duration_ms": 657.9615,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 35,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0035-aa7480c9",
+      "duration_ms": 643.2398,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 36,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0036-049175a2",
+      "duration_ms": 580.3595,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 37,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0037-84399a07",
+      "duration_ms": 598.0483,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 38,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0038-7fae8825",
+      "duration_ms": 456.913,
+      "service_predictions": 4,
+      "error": null
+    },
+    {
+      "index": 39,
+      "http_status": 200,
+      "status": "success",
+      "snapshot_id": "task74-load-0039-baa18b3d",
+      "duration_ms": 418.1262,
+      "service_predictions": 4,
+      "error": null
+    }
+  ],
+  "safety": {
+    "production_telemetry_endpoint_called": false,
+    "production_decisions_modified": false,
+    "models_modified": false,
+    "request_count_cap": 200,
+    "concurrency_cap": 8
+  }
+}

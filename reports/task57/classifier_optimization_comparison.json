@@ -1,0 +1,252 @@
+{
+  "deployed_baseline": {
+    "accuracy": 0.5620437956204379,
+    "macro_precision": 0.5715409414309899,
+    "macro_recall": 0.5604144279676194,
+    "macro_f1": 0.5648943976430473,
+    "weighted_f1": 0.5663583178052186,
+    "classification_report": {
+      "auth_cpu_spike": {
+        "precision": 0.42857142857142855,
+        "recall": 0.44680851063829785,
+        "f1-score": 0.4375,
+        "support": 47.0
+      },
+      "database_failure": {
+        "precision": 0.7560975609756098,
+        "recall": 0.6888888888888889,
+        "f1-score": 0.7209302325581395,
+        "support": 45.0
+      },
+      "database_saturation": {
+        "precision": 0.5263157894736842,
+        "recall": 0.45454545454545453,
+        "f1-score": 0.4878048780487805,
+        "support": 44.0
+      },
+      "network_degradation": {
+        "precision": 0.9782608695652174,
+        "recall": 0.9574468085106383,
+        "f1-score": 0.967741935483871,
+        "support": 47.0
+      },
+      "normal": {
+        "precision": 0.36,
+        "recall": 0.3829787234042553,
+        "f1-score": 0.3711340206185567,
+        "support": 47.0
+      },
+      "payment_latency": {
+        "precision": 0.38,
+        "recall": 0.4318181818181818,
+        "f1-score": 0.40425531914893614,
+        "support": 44.0
+      },
+      "accuracy": 0.5620437956204379,
+      "macro avg": {
+        "precision": 0.5715409414309899,
+        "recall": 0.5604144279676194,
+        "f1-score": 0.5648943976430473,
+        "support": 274.0
+      },
+      "weighted avg": {
+        "precision": 0.5727861423108281,
+        "recall": 0.5620437956204379,
+        "f1-score": 0.5663583178052186,
+        "support": 274.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        21,
+        0,
+        3,
+        0,
+        13,
+        10
+      ],
+      [
+        0,
+        31,
+        3,
+        1,
+        4,
+        6
+      ],
+      [
+        7,
+        2,
+        20,
+        0,
+        8,
+        7
+      ],
+      [
+        0,
+        0,
+        0,
+        45,
+        0,
+        2
+      ],
+      [
+        11,
+        4,
+        8,
+        0,
+        18,
+        6
+      ],
+      [
+        10,
+        4,
+        4,
+        0,
+        7,
+        19
+      ]
+    ],
+    "class_support": {
+      "auth_cpu_spike": 47,
+      "database_failure": 45,
+      "database_saturation": 44,
+      "network_degradation": 47,
+      "normal": 47,
+      "payment_latency": 44
+    }
+  },
+  "optimized_candidate": {
+    "accuracy": 0.551094890510949,
+    "macro_precision": 0.5692070275403608,
+    "macro_recall": 0.549691955011104,
+    "macro_f1": 0.5571023085978953,
+    "weighted_f1": 0.5584107726455424,
+    "classification_report": {
+      "auth_cpu_spike": {
+        "precision": 0.4166666666666667,
+        "recall": 0.425531914893617,
+        "f1-score": 0.42105263157894735,
+        "support": 47.0
+      },
+      "database_failure": {
+        "precision": 0.8205128205128205,
+        "recall": 0.7111111111111111,
+        "f1-score": 0.7619047619047619,
+        "support": 45.0
+      },
+      "database_saturation": {
+        "precision": 0.5,
+        "recall": 0.4090909090909091,
+        "f1-score": 0.45,
+        "support": 44.0
+      },
+      "network_degradation": {
+        "precision": 1.0,
+        "recall": 0.9574468085106383,
+        "f1-score": 0.9782608695652174,
+        "support": 47.0
+      },
+      "normal": {
+        "precision": 0.3076923076923077,
+        "recall": 0.3404255319148936,
+        "f1-score": 0.32323232323232326,
+        "support": 47.0
+      },
+      "payment_latency": {
+        "precision": 0.37037037037037035,
+        "recall": 0.45454545454545453,
+        "f1-score": 0.40816326530612246,
+        "support": 44.0
+      },
+      "accuracy": 0.551094890510949,
+      "macro avg": {
+        "precision": 0.5692070275403608,
+        "recall": 0.549691955011104,
+        "f1-score": 0.5571023085978953,
+        "support": 274.0
+      },
+      "weighted avg": {
+        "precision": 0.5703074635556387,
+        "recall": 0.551094890510949,
+        "f1-score": 0.5584107726455424,
+        "support": 274.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        4,
+        0,
+        14,
+        9
+      ],
+      [
+        0,
+        32,
+        2,
+        0,
+        4,
+        7
+      ],
+      [
+        10,
+        1,
+        18,
+        0,
+        8,
+        7
+      ],
+      [
+        0,
+        0,
+        0,
+        45,
+        0,
+        2
+      ],
+      [
+        9,
+        4,
+        9,
+        0,
+        16,
+        9
+      ],
+      [
+        9,
+        2,
+        3,
+        0,
+        10,
+        20
+      ]
+    ],
+    "class_support": {
+      "auth_cpu_spike": 47,
+      "database_failure": 45,
+      "database_saturation": 44,
+      "network_degradation": 47,
+      "normal": 47,
+      "payment_latency": 44
+    }
+  },
+  "candidate_parameters": {
+    "name": "extra_trees_depth16_features80",
+    "family": "ExtraTreesClassifier",
+    "n_estimators": 500,
+    "max_depth": 16,
+    "min_samples_leaf": 2,
+    "max_features": 0.8,
+    "class_weight": "balanced_subsample"
+  },
+  "validation_selection_metric": "macro_f1",
+  "validation_macro_f1": 0.5423953811280074,
+  "holdout_delta": {
+    "accuracy": -0.010948905109488982,
+    "macro_f1": -0.00779208904515194,
+    "weighted_f1": -0.007947545159676217
+  },
+  "candidate_promoted": false,
+  "promotion_note": "Candidate is saved separately. Review holdout metrics and per-class changes before any manual deployment decision."
+}

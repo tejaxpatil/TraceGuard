@@ -1,0 +1,142 @@
+{
+  "task": "Task 64 — Shadow Evidence Analysis",
+  "generated_at": "2026-12-25T14:32:17.403123+00:00",
+  "database_scope": "read_only",
+  "host_filter": null,
+  "minimum_observations_for_review": 100,
+  "sample": {
+    "total_records": 14,
+    "successful": 14,
+    "failed": 0,
+    "success_rate_percent": 100.0
+  },
+  "production_shadow_comparison": {
+    "scenario_comparisons": 14,
+    "scenario_agreements": 9,
+    "scenario_disagreements": 5,
+    "scenario_agreement_percent": 64.29,
+    "anomaly_comparisons": 14,
+    "anomaly_agreements": 14,
+    "anomaly_disagreements": 0,
+    "anomaly_agreement_percent": 100.0,
+    "scenario_pair_counts": [
+      {
+        "production": "database_failure",
+        "shadow": "database_failure",
+        "count": 2
+      },
+      {
+        "production": "database_failure",
+        "shadow": "normal",
+        "count": 2
+      },
+      {
+        "production": "database_saturation",
+        "shadow": "database_saturation",
+        "count": 4
+      },
+      {
+        "production": "database_saturation",
+        "shadow": "normal",
+        "count": 1
+      },
+      {
+        "production": "network_degradation",
+        "shadow": "database_saturation",
+        "count": 1
+      },
+      {
+        "production": "network_degradation",
+        "shadow": "network_degradation",
+        "count": 1
+      },
+      {
+        "production": "network_degradation",
+        "shadow": "payment_latency",
+        "count": 1
+      },
+      {
+        "production": "normal",
+        "shadow": "normal",
+        "count": 1
+      },
+      {
+        "production": "payment_latency",
+        "shadow": "payment_latency",
+        "count": 1
+      }
+    ]
+  },
+  "shadow_outputs": {
+    "scenario_prediction_counts": {
+      "database_failure": 2,
+      "database_saturation": 5,
+      "network_degradation": 1,
+      "normal": 4,
+      "payment_latency": 2
+    },
+    "confidence_mean": 0.763883,
+    "confidence_p50": 0.7708,
+    "confidence_p90": 1.0
+  },
+  "latency_ms": {
+    "total_p50": 218.793,
+    "total_p95": 298.7349,
+    "classifier_p50": 173.4221,
+    "anomaly_p50": 34.5648
+  },
+  "per_service": {
+    "auth-service": {
+      "records": 4,
+      "scenario_agreements": 2,
+      "scenario_comparisons": 4,
+      "scenario_agreement_percent": 50.0,
+      "anomaly_agreements": 4,
+      "anomaly_comparisons": 4,
+      "anomaly_agreement_percent": 100.0
+    },
+    "database-service": {
+      "records": 5,
+      "scenario_agreements": 5,
+      "scenario_comparisons": 5,
+      "scenario_agreement_percent": 100.0,
+      "anomaly_agreements": 5,
+      "anomaly_comparisons": 5,
+      "anomaly_agreement_percent": 100.0
+    },
+    "order-service": {
+      "records": 2,
+      "scenario_agreements": 1,
+      "scenario_comparisons": 2,
+      "scenario_agreement_percent": 50.0,
+      "anomaly_agreements": 2,
+      "anomaly_comparisons": 2,
+      "anomaly_agreement_percent": 100.0
+    },
+    "payment-service": {
+      "records": 3,
+      "scenario_agreements": 1,
+      "scenario_comparisons": 3,
+      "scenario_agreement_percent": 33.33,
+      "anomaly_agreements": 3,
+      "anomaly_comparisons": 3,
+      "anomaly_agreement_percent": 100.0
+    }
+  },
+  "promotion_review": {
+    "status": "HOLD_INSUFFICIENT_SHADOW_SAMPLE",
+    "successful_observations_required": 100,
+    "successful_observations_available": 14,
+    "independent_ground_truth_available": false,
+    "eligible_for_automatic_promotion": false,
+    "recommendation": "Do not promote from shadow agreement alone. Review a larger shadow sample and validate against independently adjudicated event labels before any promotion decision."
+  },
+  "interpretation_limits": [
+    "Production-versus-shadow agreement is not model accuracy.",
+    "The deployed classifier and Task 60 candidate were trained with different label semantics; scenario disagreement is descriptive only.",
+    "Anomaly agreement is not correctness without independent event labels.",
+    "Synthetic replay inputs are integration evidence, not production ground truth.",
+    "Classifier confidence is a model score, not a calibrated probability.",
+    "The default 100-observation review trigger is an operational triage setting, not a statistical sufficiency guarantee."
+  ]
+}

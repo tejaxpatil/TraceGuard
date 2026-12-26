@@ -1,0 +1,7 @@
+scenario_context,auth_cpu_spike,database_failure,database_saturation,network_degradation,normal,payment_latency
+auth_cpu_spike,58,0,0,0,174,0
+database_failure,0,168,0,0,56,0
+database_saturation,0,0,55,0,165,0
+network_degradation,0,0,0,232,0,0
+normal,0,0,0,0,232,0
+payment_latency,0,0,0,0,162,54

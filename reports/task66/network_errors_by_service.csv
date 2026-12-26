@@ -1,0 +1,8 @@
+candidate_prediction,service_name,records,records_percent_of_network_class
+database_saturation,order-service,31,6.458333333333334
+database_saturation,payment-service,49,10.208333333333334
+network_degradation,auth-service,120,25.0
+network_degradation,database-service,120,25.0
+network_degradation,order-service,89,18.541666666666668
+network_degradation,payment-service,41,8.541666666666666
+payment_latency,payment-service,30,6.25

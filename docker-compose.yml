@@ -1,0 +1,22 @@
+services:
+  traceguard-api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: traceguard-api
+    ports:
+      - "8000:8000"
+    environment:
+      TRACEGUARD_MAX_EVENTS: 10000
+      TRACEGUARD_SHADOW_ENABLED: "true"
+      TRACEGUARD_SHADOW_CLASSIFIER_PATH: /app/shadow_candidates/task60_event_classifier_candidate.joblib
+      TRACEGUARD_SHADOW_ANOMALY_PATH: /app/shadow_candidates/task60_anomaly_detector_candidate.joblib
+      TRACEGUARD_SHADOW_ANOMALY_THRESHOLD: "0.04978680397650337"
+    volumes:
+      - ./data:/app/data
+      - ./reports/task60/candidates:/app/shadow_candidates:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
