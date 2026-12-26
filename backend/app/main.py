@@ -17,6 +17,7 @@ from backend.app.shadow_service import run_shadow_safely, get_shadow_status
 from backend.app.shadow_store import initialize_shadow_storage, shadow_store
 from backend.app.snapshot_shadow_routes import router as snapshot_shadow_router
 from prometheus_client import make_asgi_app
+from backend.app.demo_seed import seed_demo_data
 
 
 from backend.app.snapshot_shadow_security import SnapshotShadowSecurityMiddleware, validate_security_configuration
@@ -121,6 +122,17 @@ def evaluate_alerts(event: TelemetryEvent, analysis: dict) -> list[dict]:
         event.model_dump(mode="json"),
         analysis,
     )
+
+@app.on_event("startup")
+def initialize_public_demo():
+    try:
+        result = seed_demo_data()
+        print(f"TraceGuard demo initialization: {result}")
+    except Exception:
+        import logging
+        logging.getLogger("traceguard.demo_seed").exception(
+            "Demo data initialization failed"
+        )
 
 
 @app.get("/health", tags=["health"])
