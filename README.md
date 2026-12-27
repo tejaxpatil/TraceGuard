@@ -1,4 +1,4 @@
-https://traceguard-demo.the-tejaspatil24.workers.dev/
+https://traceguard-007.pages.dev/
 # TraceGuard Final-Year Submission Package
 
 This package contains the prepared project report, research-paper draft, presentation, supporting architecture/runbook documents and selected machine-readable evaluation evidence.
