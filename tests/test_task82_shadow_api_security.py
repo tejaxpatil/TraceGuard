@@ -18,8 +18,9 @@ from backend.app.snapshot_shadow_security import (
 
 
 class DummyRequest:
-    def __init__(self, headers=None):
+    def __init__(self, headers=None, method="POST"):
         self.headers = headers or {}
+        self.method = method
 
 
 def test_development_without_key_allows_local_api(monkeypatch):
@@ -192,3 +193,14 @@ def test_streamed_body_without_content_length_is_capped(monkeypatch):
     asyncio.run(middleware(scope, receive, send))
     start = next(item for item in sent if item["type"] == "http.response.start")
     assert start["status"] == 413
+
+
+def test_read_only_demo_allows_snapshot_get_without_api_key(monkeypatch):
+    monkeypatch.setenv("TRACEGUARD_ENV", "production")
+    monkeypatch.setenv("TRACEGUARD_DEMO_READ_ONLY", "true")
+    monkeypatch.delenv("TRACEGUARD_SHADOW_API_KEY", raising=False)
+
+    request = DummyRequest()
+    request.method = "GET"
+
+    assert require_snapshot_api_access(request) is None

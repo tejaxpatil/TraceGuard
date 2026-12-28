@@ -1,4 +1,6 @@
-
+import os
+from fastapi.middleware.cors import CORSMiddleware
+from backend.app.demo_read_only import DemoReadOnlyMiddleware
 from fastapi import FastAPI, Query, HTTPException, BackgroundTasks
 from pydantic import BaseModel, Field
 from typing import Literal
@@ -15,6 +17,7 @@ from backend.app.shadow_service import run_shadow_safely, get_shadow_status
 from backend.app.shadow_store import initialize_shadow_storage, shadow_store
 from backend.app.snapshot_shadow_routes import router as snapshot_shadow_router
 from prometheus_client import make_asgi_app
+from backend.app.demo_seed import seed_demo_data
 
 
 from backend.app.snapshot_shadow_security import SnapshotShadowSecurityMiddleware, validate_security_configuration
@@ -25,6 +28,22 @@ app = FastAPI(
 )
 validate_security_configuration()
 app.add_middleware(SnapshotShadowSecurityMiddleware)
+cors_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv(
+        "TRACEGUARD_CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=cors_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "x-traceguard-shadow-key"],
+)
 
 app.include_router(intelligence_router)
 app.include_router(snapshot_shadow_router)
@@ -103,6 +122,17 @@ def evaluate_alerts(event: TelemetryEvent, analysis: dict) -> list[dict]:
         event.model_dump(mode="json"),
         analysis,
     )
+
+@app.on_event("startup")
+def initialize_public_demo():
+    try:
+        result = seed_demo_data()
+        print(f"TraceGuard demo initialization: {result}")
+    except Exception:
+        import logging
+        logging.getLogger("traceguard.demo_seed").exception(
+            "Demo data initialization failed"
+        )
 
 
 @app.get("/health", tags=["health"])

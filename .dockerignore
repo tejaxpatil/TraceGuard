@@ -24,7 +24,20 @@ data/
 # Not required by the API image
 services/
 docs/
-reports/
+# Exclude reports generally, but include only deployed ML artifacts.
+reports/*
+!reports/task60/
+reports/task60/*
+!reports/task60/candidates/
+reports/task60/candidates/*
+!reports/task60/candidates/task60_event_classifier_candidate.joblib
+!reports/task60/candidates/task60_anomaly_detector_candidate.joblib
+
+!reports/task69/
+reports/task69/*
+!reports/task69/candidates/
+reports/task69/candidates/*
+!reports/task69/candidates/task69_resilient_cross_service_classifier_candidate.joblib
 tests/
 .git/
 .env

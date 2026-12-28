@@ -89,16 +89,40 @@ def snapshot_security_status() -> dict[str, Any]:
 
 
 def require_snapshot_api_access(request: Request) -> None:
-    """Optional dev access; key-protected whenever a key is configured."""
+    """Protect snapshot API access while allowing read-only demo browsing."""
+
+    demo_read_only = (
+        os.getenv("TRACEGUARD_DEMO_READ_ONLY", "false")
+        .strip()
+        .lower()
+        in {"1", "true", "yes", "on"}
+    )
+
+    # The public demo permits GET/HEAD/OPTIONS without exposing its API key.
+    # All write operations are independently blocked by DemoReadOnlyMiddleware.
+    method = getattr(request, "method", "POST").upper()
+
+    if demo_read_only and method in {"GET", "HEAD", "OPTIONS"}:
+        return
+
     config = get_snapshot_security_config()
+
     if not config.authentication_required:
         return
+
     if not config.api_key:
-        # Startup validation normally catches this; keep request path fail-closed.
-        raise HTTPException(status_code=503, detail="Shadow API authentication is not configured.")
+        raise HTTPException(
+            status_code=503,
+            detail="Shadow API authentication is not configured.",
+        )
+
     supplied = request.headers.get(API_KEY_HEADER, "")
+
     if not supplied or not hmac.compare_digest(supplied, config.api_key):
-        raise HTTPException(status_code=401, detail="Invalid or missing shadow API key.")
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid or missing shadow API key.",
+        )
 
 
 class SnapshotShadowSecurityMiddleware:
